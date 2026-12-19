@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Member Card — Campus Tech Forum</title>
+  <link rel="icon" href="./assets/skcet.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,159 +12,250 @@
   <style>
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507;
-      color: #f4f4f5;
+      background-color: #ffffff;
+      color: #111318;
+      overflow-x: hidden;
     }
     .font-mono-tech {
       font-family: "JetBrains Mono", monospace;
     }
-    .bg-dots {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%);
+
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -22px) scale(1.06); }
     }
+    .labs-blob {
+      animation: blobDrift 15s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+    .anim-in {
+      opacity: 0;
+      animation: popIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     .card-scene {
       perspective: 1100px;
     }
     .member-card {
       transform-style: preserve-3d;
       transition: transform 0.14s ease-out;
-      background: linear-gradient(155deg, #10131c 0%, #090a0f 55%, #07141c 100%);
+      background: linear-gradient(155deg, #121622 0%, #090a0f 55%, #071722 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      box-shadow: 0 32px 64px -20px rgba(17, 19, 24, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
     }
     .card-glare {
       background: radial-gradient(
         circle at var(--mx, 50%) var(--my, 50%),
-        rgba(56, 189, 248, 0.16) 0%,
-        rgba(255, 255, 255, 0.04) 30%,
+        rgba(56, 189, 248, 0.18) 0%,
+        rgba(255, 255, 255, 0.05) 32%,
         transparent 65%
       );
     }
     .card-grid-accent {
       background-size: 24px 24px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    .btn-pill {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-pill:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(17, 19, 24, 0.25);
+    }
+    .btn-pill:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
     }
   </style>
 </head>
-<body class="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden px-4 py-12 antialiased selection:bg-sky-400 selection:text-slate-950">
+<body class="relative flex min-h-screen flex-col antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Background -->
-  <div class="bg-dots pointer-events-none fixed inset-0 z-0"></div>
-  <div class="pointer-events-none fixed left-1/2 top-1/2 z-0 h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/[0.08] blur-[130px]"></div>
+  <!-- Soft Pastel Background Blobs -->
+  <div class="labs-blob pointer-events-none fixed -left-24 top-16 z-0 h-96 w-96 rounded-full bg-blue-400/15 blur-[110px]"></div>
+  <div class="labs-blob pointer-events-none fixed -right-24 bottom-12 z-0 h-96 w-96 rounded-full bg-emerald-400/15 blur-[110px]" style="animation-direction: reverse;"></div>
 
-  <!-- Top Bar -->
-  <div class="relative z-10 mb-7 flex w-full max-w-[380px] items-center justify-between">
-    <a href="index.html" class="text-xs font-medium text-zinc-400 transition hover:text-white">
-      ← Back to Home
-    </a>
-    <span class="font-mono-tech text-[11px] text-zinc-500">MEMBER CREDENTIAL</span>
-  </div>
+  <!-- Frosted Glass Navbar -->
+  <header class="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="index.html" class="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-950">
+        <img src="./assets/skcet.png" alt="SKCET" class="h-9 w-auto object-contain mix-blend-multiply" />
+        <span class="select-none text-base font-light text-zinc-400">×</span>
+        <img src="./assets/siemens-logo.png" alt="Siemens" class="h-5 w-auto object-contain mix-blend-multiply" />
+        <span class="hidden border-l border-zinc-200 pl-2.5 text-xs font-medium text-zinc-600 lg:inline">
+          Campus Tech Forum
+        </span>
+      </a>
 
-  <!-- Lookup Fallback (Shown only if opened without ?code=...) -->
-  <div id="lookup-box" class="relative z-10 hidden w-full max-w-[380px] rounded-2xl border border-white/10 bg-[#090a0f] p-7">
-    <h1 class="text-lg font-semibold tracking-tight text-white">Find your Member Card</h1>
-    <p class="mt-1 text-xs text-zinc-400">Enter your college register number to generate your card.</p>
-    <form id="lookup-form" class="mt-5 space-y-3">
-      <input type="text" id="lookup-reg" required placeholder="e.g. 25EC091"
-        class="font-mono-tech w-full rounded-xl border border-white/10 bg-[#0c0d12] px-3.5 py-2.5 text-sm uppercase text-white placeholder-zinc-600 focus:border-sky-400 focus:outline-none" />
-      <p id="lookup-err" class="hidden text-xs text-red-400"></p>
-      <button type="submit"
-        class="w-full rounded-xl bg-white py-2.5 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200">
-        Load Member Card →
-      </button>
-    </form>
-  </div>
+      <div class="flex items-center gap-3">
+        <button data-open-cmd type="button"
+          class="hidden items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-500 transition hover:border-zinc-300 hover:text-zinc-900 sm:flex">
+          <span>Search</span>
+          <kbd class="font-mono-tech rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
+        </button>
+        <a href="index.html" class="text-xs font-medium text-zinc-500 transition hover:text-zinc-950">
+          ← Back to Home
+        </a>
+      </div>
+    </nav>
+  </header>
 
-  <!-- Card Wrapper -->
-  <div id="card-wrapper" class="relative z-10 w-full max-w-[380px]">
-    <div class="card-scene">
-      <div id="member-card" class="member-card relative overflow-hidden rounded-[22px] p-7">
-        <!-- Subtle Grid & Interactive Sheen -->
-        <div class="card-grid-accent pointer-events-none absolute inset-0 opacity-70"></div>
-        <div id="card-glare" class="card-glare pointer-events-none absolute inset-0"></div>
+  <!-- Centered Content -->
+  <main class="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-14">
 
-        <!-- Top Accent Line -->
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"></div>
+    <!-- Lookup Fallback (Shown if opened without ?code=...) -->
+    <div id="lookup-box" class="anim-in hidden w-full max-w-[390px] rounded-[28px] border border-zinc-200 bg-white/95 p-8 shadow-[0_24px_60px_-20px_rgba(17,19,24,0.12)] backdrop-blur-xl">
+      <span class="font-mono-tech inline-block rounded-full bg-blue-50 px-3 py-1 text-[10px] font-medium uppercase text-blue-700">
+        Member Credential
+      </span>
+      <h1 class="mt-4 text-xl font-semibold tracking-tight text-zinc-950">Find your Member Card</h1>
+      <p class="mt-1 text-xs text-zinc-500">Enter your college register number to load and download your card.</p>
 
-        <!-- Header -->
-        <div class="relative z-10 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-            <span class="text-xs font-semibold tracking-tight text-white">Campus Tech Forum</span>
+      <form id="lookup-form" class="mt-6 space-y-3">
+        <input type="text" id="lookup-reg" required placeholder="e.g. 25EC091"
+          class="font-mono-tech w-full rounded-xl border border-zinc-200 bg-[#f8f9fa] px-4 py-3 text-sm uppercase text-zinc-950 placeholder-zinc-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15" />
+        <p id="lookup-err" class="hidden text-xs text-red-600"></p>
+        <button type="submit" id="lookup-btn"
+          class="btn-pill w-full rounded-full bg-zinc-950 py-3 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-60">
+          Load Member Card →
+        </button>
+      </form>
+
+      <p class="mt-5 text-center text-xs text-zinc-500">
+        Not registered yet?
+        <a href="register.html" class="font-medium text-blue-600 hover:underline">Join the forum</a>
+      </p>
+    </div>
+
+    <!-- High-Contrast Obsidian Member Card -->
+    <div id="card-wrapper" class="anim-in w-full max-w-[390px]">
+      <div class="mb-5 flex items-center justify-between px-1">
+        <span class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          Verified Member Card
+        </span>
+        <span class="font-mono-tech text-[11px] text-zinc-400">Move cursor to tilt</span>
+      </div>
+
+      <div class="card-scene">
+        <div id="member-card" class="member-card relative overflow-hidden rounded-[24px] p-7 text-white">
+          <div class="card-grid-accent pointer-events-none absolute inset-0 opacity-70"></div>
+          <div id="card-glare" class="card-glare pointer-events-none absolute inset-0"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent"></div>
+
+                    <!-- Header with SKCET Logo -->
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-white/95 px-1.5 py-1 shadow-sm">
+                <img src="./assets/skcet.png" alt="SKCET"
+                  class="h-7 w-auto max-w-[100px] object-contain mix-blend-multiply" />
+              </div>
+              <div class="leading-tight">
+                <span class="block text-xs font-semibold tracking-tight text-white">Campus Tech Forum</span>
+                <span class="font-mono-tech block text-[9px] uppercase tracking-wider text-zinc-400">SKCET Student Org</span>
+              </div>
+            </div>
+            <span class="font-mono-tech shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[10px] font-medium text-zinc-300">
+              2026–27
+            </span>
           </div>
-          <span class="font-mono-tech rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-zinc-300">
-            2026–27
-          </span>
-        </div>
 
-        <!-- Identity Block -->
-        <div class="relative z-10 mt-8 flex items-center gap-4">
-          <div id="member-initials"
-            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/10 font-mono-tech text-lg font-semibold text-sky-300">
-            --
-          </div>
-          <div class="min-w-0">
-            <h1 id="member-name" class="truncate text-xl font-semibold tracking-tight text-white">Loading...</h1>
-            <p id="member-reg" class="font-mono-tech mt-0.5 text-xs text-sky-400">---</p>
-          </div>
-        </div>
+            
 
-        <!-- Metadata Grid -->
-        <div class="relative z-10 mt-7 grid grid-cols-2 gap-3 border-y border-white/[0.07] py-4">
-          <div>
-            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Department</p>
-            <p id="member-dept" class="mt-1 text-xs font-medium text-zinc-200">---</p>
+          <!-- Identity Block -->
+          <div class="relative z-10 mt-8 flex items-center gap-4">
+            <div id="member-initials"
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/10 font-mono-tech text-lg font-semibold text-sky-300">
+              --
+            </div>
+            <div class="min-w-0">
+              <h1 id="member-name" class="truncate text-xl font-semibold tracking-tight text-white">Loading...</h1>
+              <p id="member-reg" class="font-mono-tech mt-0.5 text-xs text-sky-400">---</p>
+            </div>
           </div>
-          <div>
-            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Cohort Year</p>
-            <p id="member-year" class="mt-1 text-xs font-medium text-zinc-200">---</p>
-          </div>
-          <div class="col-span-2 pt-1">
-            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Primary Track</p>
-            <p id="member-track" class="mt-1 text-xs font-medium text-white">---</p>
-          </div>
-        </div>
 
-        <!-- Footer -->
-        <div class="relative z-10 mt-5 flex items-end justify-between">
-          <div>
-            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Member ID</p>
-            <p id="member-code" class="font-mono-tech mt-0.5 text-xs font-semibold tracking-wider text-zinc-200">
-              FRM-2026-0000
-            </p>
+          <!-- Metadata Grid -->
+          <div class="relative z-10 mt-7 grid grid-cols-2 gap-3 border-y border-white/[0.08] py-4">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Department</p>
+              <p id="member-dept" class="mt-1 text-xs font-medium text-zinc-200">---</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Cohort Year</p>
+              <p id="member-year" class="mt-1 text-xs font-medium text-zinc-200">---</p>
+            </div>
+            <div class="col-span-2 pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Primary Track</p>
+                  <p id="member-track" class="mt-1 truncate text-xs font-medium text-white">---</p>
+                </div>
+                <!-- Shown only for Siemens tracks; removes broken logo silently so PNG export won't stall -->
+                <div id="track-logo-pill" class="hidden shrink-0 rounded-md bg-white/95 px-2 py-1">
+                  <img src="./assets/siemens-logo.png" alt="Siemens" class="h-3 w-auto object-contain"
+                    onerror="this.parentElement.classList.add('hidden'); this.remove();" />
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-            <span class="font-mono-tech text-[10px] font-medium uppercase text-emerald-300">Active Member</span>
+
+          <!-- Footer -->
+          <div class="relative z-10 mt-5 flex items-end justify-between">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Member ID</p>
+              <p id="member-code" class="font-mono-tech mt-0.5 text-xs font-semibold tracking-wider text-zinc-200">
+                FRM-2026-0000
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              <span class="font-mono-tech text-[10px] font-medium uppercase text-emerald-300">Active Member</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Action Buttons -->
-    <div class="mt-6 flex gap-3">
-      <button id="download-btn"
-        class="flex-1 rounded-xl bg-white py-3 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
-        Download Card (PNG)
-      </button>
-      <a href="register.html"
-        class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-medium text-zinc-300 transition hover:border-white/20 hover:text-white">
-        New
-      </a>
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <button id="download-btn"
+          class="btn-pill flex-1 rounded-full bg-zinc-950 px-5 py-3.5 text-xs font-medium text-white hover:bg-zinc-800 disabled:cursor-wait disabled:opacity-60">
+          Download Card (PNG)
+        </button>
+        <button id="copy-link-btn" type="button"
+          class="rounded-full border border-zinc-300 bg-white px-4 py-3.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50">
+          Copy Link
+        </button>
+        <button id="switch-btn" type="button"
+          class="rounded-full border border-zinc-300 bg-white px-4 py-3.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50">
+          Find Another
+        </button>
+      </div>
     </div>
-  </div>
+  </main>
 
   <script type="module">
     import { supabase } from "./js/supabase.js";
+    import { showToast } from "./js/ui.js";
     import { toPng } from "https://esm.sh/html-to-image@1.11.11";
 
     const card = document.getElementById("member-card");
     const glare = document.getElementById("card-glare");
     const cardWrapper = document.getElementById("card-wrapper");
     const lookupBox = document.getElementById("lookup-box");
+    const downloadBtn = document.getElementById("download-btn");
+    const lookupBtn = document.getElementById("lookup-btn");
 
     // Subtle 3D Tilt
     card.addEventListener("mousemove", (e) => {
@@ -182,17 +274,17 @@
     });
 
     function getInitials(name) {
-      return name
-        .split(" ")
+      return (name || "")
+        .split(/\s+/)
         .filter(Boolean)
         .slice(0, 2)
         .map((n) => n[0].toUpperCase())
-        .join("");
+        .join("") || "--";
     }
 
     let currentCode = new URLSearchParams(window.location.search).get("code");
 
-    async function renderMember(member) {
+    function renderMember(member) {
       document.getElementById("member-name").textContent = member.full_name;
       document.getElementById("member-initials").textContent = getInitials(member.full_name);
       document.getElementById("member-reg").textContent = member.reg_no;
@@ -201,6 +293,12 @@
       document.getElementById("member-track").textContent = member.primary_track;
       document.getElementById("member-code").textContent = member.member_code;
       currentCode = member.member_code;
+
+      const isSiemens = (member.primary_track || "").toLowerCase().includes("siemens");
+      const logoPill = document.getElementById("track-logo-pill");
+      if (logoPill && logoPill.querySelector("img")) {
+        logoPill.classList.toggle("hidden", !isSiemens);
+      }
 
       lookupBox.classList.add("hidden");
       cardWrapper.classList.remove("hidden");
@@ -230,18 +328,24 @@
 
     init();
 
-    // Direct Lookup by Register Number
+    // Lookup by Register Number
     document.getElementById("lookup-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("lookup-err");
       errEl.classList.add("hidden");
       const reg = document.getElementById("lookup-reg").value.trim().toUpperCase();
 
+      lookupBtn.disabled = true;
+      lookupBtn.textContent = "Searching...";
+
       const { data, error } = await supabase
         .from("members")
         .select("*")
         .eq("reg_no", reg)
         .maybeSingle();
+
+      lookupBtn.disabled = false;
+      lookupBtn.textContent = "Load Member Card →";
 
       if (error || !data) {
         errEl.textContent = "No member found with that Register Number.";
@@ -253,14 +357,55 @@
       renderMember(data);
     });
 
-    // High-Res PNG Download
-    document.getElementById("download-btn").addEventListener("click", async () => {
+    // Copy Shareable Card URL
+    document.getElementById("copy-link-btn").addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Card link copied!", "success");
+      } catch {
+        showToast("Copy failed—copy the address bar URL instead.", "info");
+      }
+    });
+
+    // Switch back to lookup
+    document.getElementById("switch-btn").addEventListener("click", () => {
+      cardWrapper.classList.add("hidden");
+      lookupBox.classList.remove("hidden");
+    });
+
+    // High-Res Flat PNG Download (handles transition flush + font CORS fallback)
+    downloadBtn.addEventListener("click", async () => {
+      const originalText = downloadBtn.textContent;
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = "Exporting...";
+
+      const prevTransition = card.style.transition;
+      card.style.transition = "none";
       card.style.transform = "rotateX(0deg) rotateY(0deg)";
-      const dataUrl = await toPng(card, { pixelRatio: 3, cacheBust: true });
-      const link = document.createElement("a");
-      link.download = `${currentCode || "forum-member"}-card.png`;
-      link.href = dataUrl;
-      link.click();
+
+      await new Promise((resolve) => setTimeout(resolve, 40));
+
+      try {
+        let dataUrl;
+        try {
+          dataUrl = await toPng(card, { pixelRatio: 3, cacheBust: true });
+        } catch {
+          dataUrl = await toPng(card, { pixelRatio: 3, cacheBust: true, skipFonts: true });
+        }
+        const link = document.createElement("a");
+        link.download = `${currentCode || "forum-member"}-card.png`;
+        link.href = dataUrl;
+        link.click();
+        showToast("Member card downloaded!", "success");
+      } catch (err) {
+        console.error("PNG export failed:", err);
+        showToast("Export failed. Open DevTools (F12) for details.", "error");
+      } finally {
+        card.style.transition = prevTransition;
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = originalText;
+      }
     });
   </script>
 </body>

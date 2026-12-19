@@ -1,439 +1,468 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Console — Campus Tech Forum</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507;
-      color: #f4f4f5;
-    }
-    .font-mono-tech {
-      font-family: "JetBrains Mono", monospace;
-    }
-    .bg-dots {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
-    }
-    .surface-card {
-      background-color: #090a0f;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .form-control {
-      background-color: #0c0d12;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #f4f4f5;
-    }
-    .form-control:focus {
-      outline: none;
-      border-color: rgba(56, 189, 248, 0.7);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
-    }
+    body { font-family: "Inter", sans-serif; background: #f8f9fa; color: #111318; overflow-x: hidden; }
+    .font-mono-tech { font-family: "JetBrains Mono", monospace; }
+    .surface-card { background: #fff; border: 1px solid #e4e4e7; }
+    .form-control { background: #f8f9fa; border: 1px solid #e4e4e7; color: #111318; }
+    .form-control:focus { outline: none; background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
   </style>
 </head>
-<body class="relative min-h-screen overflow-x-hidden antialiased selection:bg-sky-400 selection:text-slate-950">
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
 
-  <div class="bg-dots pointer-events-none fixed inset-0 z-0"></div>
-
-  <!-- PIN Gate (Quick Access Lock) -->
-  <div id="pin-gate" class="relative z-20 flex min-h-screen items-center justify-center px-4">
-    <div class="surface-card w-full max-w-sm rounded-2xl p-8 shadow-2xl">
-      <div class="flex items-center gap-2 text-xs font-semibold text-white">
-        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+  <!-- PIN Gate -->
+  <div id="pin-gate" class="flex min-h-screen items-center justify-center bg-white px-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-8 shadow-xl">
+      <div class="flex items-center gap-2.5 text-sm font-semibold text-zinc-950">
+        <img src="./assets/skcet-logo.png" alt="SKCET" class="h-6 w-6 rounded object-contain" onerror="this.style.display='none'" />
         Campus Tech Forum
       </div>
-      <h1 class="mt-4 text-xl font-semibold tracking-tight text-white">Admin Console</h1>
-      <p class="mt-1 text-xs text-zinc-400">Enter the organizer passcode to access the member directory.</p>
-
+      <h1 class="mt-5 text-xl font-semibold text-zinc-950">Admin Console</h1>
+      <p class="mt-1 text-xs text-zinc-500">Enter organizer passcode to manage members, admissions, partners & projects.</p>
       <form id="pin-form" class="mt-6 space-y-3">
         <input type="password" id="pin-input" required placeholder="Enter passcode"
-          class="form-control font-mono-tech w-full rounded-xl px-4 py-3 text-sm tracking-widest placeholder-zinc-600" />
-        <p id="pin-error" class="hidden text-xs text-red-400">Incorrect passcode.</p>
-        <button type="submit"
-          class="w-full rounded-xl bg-white py-3 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
+          class="form-control font-mono-tech w-full rounded-xl px-4 py-3 text-sm tracking-widest" />
+        <p id="pin-error" class="hidden text-xs text-red-600">Incorrect passcode.</p>
+        <button type="submit" class="w-full rounded-full bg-zinc-950 py-3 text-xs font-medium text-white hover:bg-zinc-800">
           Unlock Console →
         </button>
       </form>
-      <a href="index.html" class="mt-5 block text-center text-xs text-zinc-500 hover:text-zinc-300">
-        ← Back to Homepage
-      </a>
+      <a href="index.html" class="mt-5 block text-center text-xs text-zinc-500 hover:text-zinc-950">← Back to Homepage</a>
     </div>
   </div>
 
-  <!-- Main Admin Workspace -->
-  <div id="admin-app" class="relative z-10 hidden">
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/85 backdrop-blur-xl">
+  <!-- Admin Workspace -->
+  <div id="admin-app" class="hidden">
+    <header class="sticky top-0 z-40 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
       <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <div class="flex items-center gap-3">
-          <a href="index.html" class="flex items-center gap-2 text-sm font-semibold text-white">
-            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+          <a href="index.html" class="flex items-center gap-2.5 text-sm font-semibold text-zinc-950">
+            <img src="./assets/skcet-logo.png" alt="SKCET" class="h-6 w-6 rounded object-contain" onerror="this.style.display='none'" />
             Campus Tech Forum
           </a>
-          <span class="font-mono-tech rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-400">
-            ADMIN
-          </span>
+          <span class="font-mono-tech rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-medium text-blue-700">ADMIN</span>
         </div>
-
-        <div class="flex items-center gap-3">
-          <a href="index.html" class="text-xs text-zinc-400 hover:text-white">Live Site</a>
-          <button id="refresh-btn"
-            class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white">
-            ↻ Refresh
-          </button>
-          <button id="export-csv-btn"
-            class="rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
-            ↓ Export CSV
-          </button>
+        <div class="flex items-center gap-2.5">
+          <a href="events.html" class="hidden text-xs font-medium text-zinc-500 hover:text-zinc-950 sm:inline">Events</a>
+          <a href="showcase.html" class="hidden text-xs font-medium text-zinc-500 hover:text-zinc-950 sm:inline">Showcase</a>
+          <button id="refresh-btn" class="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">↻ Refresh</button>
         </div>
       </nav>
     </header>
 
-    <main class="mx-auto max-w-7xl space-y-8 px-6 py-10">
-
-      <!-- KPI Metrics Row -->
+    <main class="mx-auto max-w-7xl space-y-7 px-6 py-8">
+      <!-- KPIs -->
       <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="surface-card rounded-2xl p-5">
-          <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Total Members</p>
-          <p id="kpi-members" class="font-mono-tech mt-2 text-3xl font-semibold text-white">--</p>
-        </div>
-        <div class="surface-card rounded-2xl p-5">
-          <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Collaborators</p>
-          <p id="kpi-partners" class="font-mono-tech mt-2 text-3xl font-semibold text-sky-400">--</p>
-        </div>
-        <div class="surface-card rounded-2xl p-5">
-          <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Top Department</p>
-          <p id="kpi-dept" class="mt-2 truncate text-xl font-semibold text-white">--</p>
-        </div>
-        <div class="surface-card rounded-2xl p-5">
-          <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Most Popular Track</p>
-          <p id="kpi-track" class="mt-2 truncate text-sm font-semibold text-zinc-200">--</p>
-        </div>
+        <div class="surface-card rounded-2xl p-5"><p class="font-mono-tech text-[10px] uppercase text-zinc-500">Members</p><p id="kpi-members" class="font-mono-tech mt-2 text-3xl font-semibold">--</p></div>
+        <div class="surface-card rounded-2xl p-5"><p class="font-mono-tech text-[10px] uppercase text-zinc-500">Pending Admissions</p><p id="kpi-pending" class="font-mono-tech mt-2 text-3xl font-semibold text-amber-600">--</p></div>
+        <div class="surface-card rounded-2xl p-5"><p class="font-mono-tech text-[10px] uppercase text-zinc-500">Season Waitlist</p><p id="kpi-waitlist" class="font-mono-tech mt-2 text-3xl font-semibold text-blue-600">--</p></div>
+        <div class="surface-card rounded-2xl p-5"><p class="font-mono-tech text-[10px] uppercase text-zinc-500">Pending Projects</p><p id="kpi-projects" class="font-mono-tech mt-2 text-3xl font-semibold text-purple-600">--</p></div>
       </section>
 
-      <!-- Member Directory Section -->
-      <section class="surface-card overflow-hidden rounded-2xl">
-        <div class="flex flex-col justify-between gap-4 border-b border-white/[0.07] p-5 lg:flex-row lg:items-center">
+      <!-- Tab Switcher -->
+      <div id="tab-bar" class="flex flex-wrap gap-2">
+        <button data-tab="members" class="rounded-full bg-zinc-950 px-5 py-2 text-xs font-medium text-white">Members</button>
+        <button data-tab="events" class="rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-medium text-zinc-700">Events & Admissions</button>
+        <button data-tab="partners" class="rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-medium text-zinc-700">Collaborators</button>
+        <button data-tab="projects" class="rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-medium text-zinc-700">Project Reviews</button>
+      </div>
+
+      <!-- TAB 1: MEMBERS -->
+      <section data-panel="members" class="surface-card overflow-hidden rounded-3xl">
+        <div class="flex flex-col justify-between gap-4 border-b border-zinc-200 p-6 lg:flex-row lg:items-center">
           <div>
-            <h2 class="text-base font-semibold text-white">Member Directory</h2>
-            <p id="showing-count" class="mt-0.5 text-xs text-zinc-500">Loading members...</p>
+            <h2 class="text-base font-semibold">Member Directory</h2>
+            <p id="showing-count" class="text-xs text-zinc-500">Loading...</p>
           </div>
-
-          <!-- Search & Filters -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <input type="text" id="search-input" placeholder="Search name, reg no, email..."
-              class="form-control w-full rounded-xl px-3.5 py-2 text-xs placeholder-zinc-500 sm:w-60" />
-
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="search-input" placeholder="Search name, reg no..." class="form-control rounded-xl px-3.5 py-2 text-xs sm:w-52" />
             <select id="filter-dept" class="form-control rounded-xl px-3 py-2 text-xs">
-              <option value="">All Departments</option>
-              <option value="ECE">ECE</option>
-              <option value="CSE">CSE</option>
-              <option value="EEE">EEE</option>
-              <option value="IT">IT</option>
-              <option value="AI & DS">AI & DS</option>
-              <option value="MECH">MECH</option>
-              <option value="OTHER">Other</option>
+              <option value="">All Depts</option><option>ECE</option><option>CSE</option><option>EEE</option><option>IT</option><option>AI & DS</option><option>MECH</option><option>OTHER</option>
             </select>
-
-            <select id="filter-track" class="form-control rounded-xl px-3 py-2 text-xs">
-              <option value="">All Tracks</option>
-              <option value="Siemens EDA & Digital Industries">Siemens EDA & Digital</option>
-              <option value="Embedded Systems & IoT">Embedded & IoT</option>
-              <option value="AI & Edge Computing">AI & Edge</option>
-              <option value="Full-Stack & Cloud">Software & Cloud</option>
-            </select>
+            <button id="export-csv-btn" class="rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white">↓ Export CSV</button>
           </div>
         </div>
-
-        <!-- Responsive Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead class="border-b border-white/[0.07] bg-white/[0.02] font-mono-tech text-[10px] uppercase tracking-wider text-zinc-400">
-              <tr>
-                <th class="px-5 py-3.5">Member</th>
-                <th class="px-5 py-3.5">Reg No</th>
-                <th class="px-5 py-3.5">Dept / Year</th>
-                <th class="px-5 py-3.5">Primary Track</th>
-                <th class="px-5 py-3.5">Member ID</th>
-                <th class="px-5 py-3.5 text-right">Card</th>
-              </tr>
+            <thead class="border-b border-zinc-200 bg-[#f8f9fa] font-mono-tech text-[10px] uppercase text-zinc-500">
+              <tr><th class="px-6 py-3">Member</th><th class="px-6 py-3">Reg No</th><th class="px-6 py-3">Dept / Year</th><th class="px-6 py-3">Track</th><th class="px-6 py-3 text-right">Card</th></tr>
             </thead>
-            <tbody id="members-tbody" class="divide-y divide-white/[0.05]">
-              <tr>
-                <td colspan="6" class="px-5 py-8 text-center text-zinc-500">Fetching records from Supabase...</td>
-              </tr>
-            </tbody>
+            <tbody id="members-tbody" class="divide-y divide-zinc-100"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- Collaborators Manager -->
-      <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <!-- Add Collaborator Form -->
-        <div class="surface-card rounded-2xl p-6 lg:col-span-5">
-          <h2 class="text-base font-semibold text-white">Add Collaborator</h2>
-          <p class="mt-1 text-xs text-zinc-400">New partners appear automatically on your live homepage.</p>
+      <!-- TAB 2: EVENTS & ADMISSIONS -->
+      <section data-panel="events" class="hidden space-y-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Publish Event Form -->
+          <div class="surface-card rounded-3xl p-6 lg:col-span-5">
+            <h2 class="text-base font-semibold">Publish New Event</h2>
+            <p class="mt-0.5 text-xs text-zinc-500">Goes live immediately on <code class="font-mono-tech">events.html</code>.</p>
+            <form id="create-event-form" class="mt-4 space-y-3">
+              <input id="ev-title" required placeholder="Event Title (e.g. Siemens EDA Intro Lab)" class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              <textarea id="ev-desc" rows="2" required placeholder="Short summary & what to bring..." class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs"></textarea>
+              <div class="grid grid-cols-2 gap-3">
+                <input id="ev-date" required placeholder="e.g. Jan 22 • 2:00 PM" class="form-control rounded-xl px-3.5 py-2.5 text-xs" />
+                <input id="ev-cap" type="number" min="1" value="60" placeholder="Seats" class="form-control rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+              <input id="ev-venue" required placeholder="Venue (e.g. ECE Seminar Hall)" class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              <select id="ev-track" class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs">
+                <option value="Siemens EDA & Digital Industries">Siemens EDA & Digital Industries</option>
+                <option value="Embedded Systems & IoT">Embedded Systems & IoT</option>
+                <option value="AI & Edge Computing">AI & Edge Computing</option>
+                <option value="Full-Stack & Cloud">Full-Stack & Cloud</option>
+              </select>
+              <button type="submit" class="w-full rounded-full bg-zinc-950 py-2.5 text-xs font-medium text-white hover:bg-zinc-800">+ Publish Event</button>
+            </form>
+          </div>
 
-          <form id="add-partner-form" class="mt-5 space-y-4">
-            <div>
-              <label class="block text-xs font-medium text-zinc-300">Company / Partner Name</label>
-              <input type="text" id="partner-name" required placeholder="e.g. Qualcomm, AMD, GitHub"
-                class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-xs placeholder-zinc-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-zinc-300">Collaboration Focus</label>
-              <textarea id="partner-desc" rows="3" required placeholder="e.g. Edge AI, Embedded Systems & Student Ambassador Tracks"
-                class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-xs placeholder-zinc-600"></textarea>
-            </div>
-            <p id="partner-msg" class="hidden text-xs"></p>
-            <button type="submit" id="add-partner-btn"
-              class="w-full rounded-xl bg-white py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
-              + Add Partner to Homepage
-            </button>
-          </form>
+          <!-- Manage Events List -->
+          <div class="surface-card rounded-3xl p-6 lg:col-span-7">
+            <h2 class="text-base font-semibold">Manage Events</h2>
+            <div id="admin-events-list" class="mt-4 space-y-3"></div>
+          </div>
         </div>
 
-        <!-- Active Collaborators List -->
-        <div class="surface-card rounded-2xl p-6 lg:col-span-7">
-          <h2 class="text-base font-semibold text-white">Active Collaborators</h2>
-          <p class="mt-1 text-xs text-zinc-400">Synced directly with your Supabase <code class="font-mono-tech text-zinc-300">collaborators</code> table.</p>
-          <div id="partners-list" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div class="rounded-xl border border-white/[0.06] bg-[#0c0d12] p-4 text-xs text-zinc-500">
-              Loading collaborators...
+        <!-- Admission Queue -->
+        <div class="surface-card overflow-hidden rounded-3xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 p-6">
+            <div>
+              <h2 class="text-base font-semibold">RSVP Admission Queue</h2>
+              <p class="text-xs text-zinc-500">Click Admit to approve a seat. Students check live status with their Register No.</p>
             </div>
+            <button id="export-admitted-btn" class="rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white">↓ Export Admitted CSV</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-zinc-200 bg-[#f8f9fa] font-mono-tech text-[10px] uppercase text-zinc-500">
+                <tr><th class="px-6 py-3">Applicant</th><th class="px-6 py-3">Reg No</th><th class="px-6 py-3">Event</th><th class="px-6 py-3">Status</th><th class="px-6 py-3 text-right">Decision</th></tr>
+              </thead>
+              <tbody id="admissions-tbody" class="divide-y divide-zinc-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Season Waitlist -->
+        <div class="surface-card overflow-hidden rounded-3xl">
+          <div class="flex items-center justify-between border-b border-zinc-200 p-6">
+            <div>
+              <h2 class="text-base font-semibold">Season 01 Priority Waitlist</h2>
+              <p class="text-xs text-zinc-500">Students waiting for your first announced session.</p>
+            </div>
+            <button id="export-waitlist-btn" class="rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">↓ Export Waitlist CSV</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-zinc-200 bg-[#f8f9fa] font-mono-tech text-[10px] uppercase text-zinc-500">
+                <tr><th class="px-6 py-3">Student</th><th class="px-6 py-3">Reg No</th><th class="px-6 py-3">Dept</th><th class="px-6 py-3">Preferred Topic</th></tr>
+              </thead>
+              <tbody id="waitlist-tbody" class="divide-y divide-zinc-100"></tbody>
+            </table>
           </div>
         </div>
       </section>
 
+      <!-- TAB 3: COLLABORATORS -->
+      <section data-panel="partners" class="hidden grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="surface-card rounded-3xl p-6 lg:col-span-5">
+          <h2 class="text-base font-semibold">Add Collaborator / Track</h2>
+          <form id="add-partner-form" class="mt-4 space-y-3">
+            <input id="partner-name" required placeholder="Name (e.g. Siemens Ecosystem, Qualcomm)" class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs" />
+            <textarea id="partner-desc" rows="3" required placeholder="Focus summary..." class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs"></textarea>
+            <input id="partner-logo" placeholder="Optional Logo URL or ./assets/siemens-logo.png" class="form-control w-full rounded-xl px-3.5 py-2.5 text-xs" />
+            <button type="submit" class="w-full rounded-full bg-zinc-950 py-2.5 text-xs font-medium text-white hover:bg-zinc-800">+ Add to Homepage</button>
+          </form>
+        </div>
+        <div class="surface-card rounded-3xl p-6 lg:col-span-7">
+          <h2 class="text-base font-semibold">Active Collaborators</h2>
+          <div id="partners-list" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROJECTS -->
+      <section data-panel="projects" class="hidden surface-card overflow-hidden rounded-3xl">
+        <div class="border-b border-zinc-200 p-6">
+          <h2 class="text-base font-semibold">Member Project Submissions</h2>
+          <p class="text-xs text-zinc-500">Approve projects to display them publicly on <code class="font-mono-tech">showcase.html</code>.</p>
+        </div>
+        <div id="admin-projects-list" class="divide-y divide-zinc-100"></div>
+      </section>
     </main>
   </div>
 
+  <script type="module" src="./js/ui.js"></script>
   <script type="module">
     import { supabase } from "./js/supabase.js";
+    import { escapeHtml, safeUrl, showToast } from "./js/ui.js";
 
-    // Change this passcode before deploying publicly
+    // Change this passcode before sharing admin link widely (and upgrade to Supabase Auth later).
     const ADMIN_PIN = "2026";
 
     const pinGate = document.getElementById("pin-gate");
     const adminApp = document.getElementById("admin-app");
-    const pinError = document.getElementById("pin-error");
 
-    if (sessionStorage.getItem("forum_admin_unlocked") === "true") {
-      unlockConsole();
-    }
+    if (sessionStorage.getItem("forum_admin_unlocked") === "true") unlock();
 
     document.getElementById("pin-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = document.getElementById("pin-input").value.trim();
-      if (val === ADMIN_PIN) {
+      if (document.getElementById("pin-input").value.trim() === ADMIN_PIN) {
         sessionStorage.setItem("forum_admin_unlocked", "true");
-        unlockConsole();
+        unlock();
       } else {
-        pinError.classList.remove("hidden");
+        document.getElementById("pin-error").classList.remove("hidden");
       }
     });
 
-    function unlockConsole() {
+    function unlock() {
       pinGate.classList.add("hidden");
       adminApp.classList.remove("hidden");
-      loadAllData();
+      loadAll();
     }
 
-    let allMembers = [];
-    let filteredMembers = [];
+    // Tab Navigation
+    document.getElementById("tab-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
+      if (!btn) return;
+      const target = btn.dataset.tab;
+      document.querySelectorAll("#tab-bar button").forEach((b) => {
+        b.className = "rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-medium text-zinc-700";
+      });
+      btn.className = "rounded-full bg-zinc-950 px-5 py-2 text-xs font-medium text-white";
+      document.querySelectorAll("[data-panel]").forEach((p) => {
+        p.classList.toggle("hidden", p.dataset.panel !== target);
+      });
+    });
 
-    async function loadAllData() {
-      // Fetch Members
-      const { data: members, error: memErr } = await supabase
-        .from("members")
-        .select("*")
-        .order("created_at", { ascending: false });
+    let allMembers = [], filteredMembers = [], allEvents = [], allRegs = [], allWaitlist = [], allProjects = [];
 
-      if (!memErr && members) {
-        allMembers = members;
-        updateKPIs(members);
-        applyFilters();
-      }
+    async function loadAll() {
+      const [memRes, evRes, regRes, wlRes, partRes, projRes] = await Promise.all([
+        supabase.from("members").select("*").order("created_at", { ascending: false }),
+        supabase.from("events").select("*").order("created_at", { ascending: false }),
+        supabase.from("event_registrations").select("*").order("created_at", { ascending: false }),
+        supabase.from("event_waitlist").select("*").order("created_at", { ascending: false }),
+        supabase.from("collaborators").select("*"),
+        supabase.from("projects").select("*").order("created_at", { ascending: false })
+      ]);
 
-      // Fetch Collaborators
-      const { data: partners } = await supabase.from("collaborators").select("*");
-      const partnersList = document.getElementById("partners-list");
-      document.getElementById("kpi-partners").textContent = partners ? partners.length : 0;
+      allMembers = memRes.data || [];
+      allEvents = evRes.data || [];
+      allRegs = regRes.data || [];
+      allWaitlist = wlRes.data || [];
+      allProjects = projRes.data || [];
 
-      if (partners && partners.length > 0) {
-        partnersList.innerHTML = partners
-          .map(
-            (p) => `
-            <div class="rounded-xl border border-white/[0.08] bg-[#0c0d12] p-4">
-              <div class="flex items-center justify-between">
-                <p class="text-sm font-semibold text-white">${escapeHtml(p.name)}</p>
-                <span class="font-mono-tech text-[10px] text-sky-400">ACTIVE</span>
-              </div>
-              <p class="mt-1.5 text-xs text-zinc-400">${escapeHtml(p.description || "")}</p>
-            </div>`
-          )
-          .join("");
-      } else {
-        partnersList.innerHTML = `<p class="text-xs text-zinc-500">No collaborators added yet.</p>`;
-      }
+      document.getElementById("kpi-members").textContent = allMembers.length;
+      document.getElementById("kpi-pending").textContent = allRegs.filter((r) => r.status === "pending").length;
+      document.getElementById("kpi-waitlist").textContent = allWaitlist.length;
+      document.getElementById("kpi-projects").textContent = allProjects.filter((p) => p.status === "pending").length;
+
+      applyMemberFilters();
+      renderEvents();
+      renderAdmissions();
+      renderWaitlist();
+      renderPartners(partRes.data || []);
+      renderProjects();
     }
 
-    function updateKPIs(members) {
-      document.getElementById("kpi-members").textContent = members.length;
-
-      if (members.length === 0) {
-        document.getElementById("kpi-dept").textContent = "--";
-        document.getElementById("kpi-track").textContent = "--";
-        return;
-      }
-
-      const topDept = getMostFrequent(members.map((m) => m.department));
-      const topTrack = getMostFrequent(members.map((m) => m.primary_track));
-      document.getElementById("kpi-dept").textContent = topDept || "--";
-      document.getElementById("kpi-track").textContent = topTrack || "--";
-    }
-
-    function getMostFrequent(arr) {
-      const counts = {};
-      let maxItem = "";
-      let maxCount = 0;
-      for (const item of arr) {
-        if (!item) continue;
-        counts[item] = (counts[item] || 0) + 1;
-        if (counts[item] > maxCount) {
-          maxCount = counts[item];
-          maxItem = item;
-        }
-      }
-      return maxItem;
-    }
-
-    function applyFilters() {
+    function applyMemberFilters() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const dept = document.getElementById("filter-dept").value;
-      const track = document.getElementById("filter-track").value;
-
       filteredMembers = allMembers.filter((m) => {
-        const matchesQuery =
-          !q ||
-          (m.full_name || "").toLowerCase().includes(q) ||
-          (m.reg_no || "").toLowerCase().includes(q) ||
-          (m.email || "").toLowerCase().includes(q) ||
-          (m.member_code || "").toLowerCase().includes(q);
-        const matchesDept = !dept || m.department === dept;
-        const matchesTrack = !track || m.primary_track === track;
-        return matchesQuery && matchesDept && matchesTrack;
+        const hit = !q || [m.full_name, m.reg_no, m.email, m.member_code].some((v) => (v || "").toLowerCase().includes(q));
+        return hit && (!dept || m.department === dept);
       });
-
-      renderTable(filteredMembers);
+      document.getElementById("showing-count").textContent = `Showing ${filteredMembers.length} of ${allMembers.length} members`;
+      document.getElementById("members-tbody").innerHTML = filteredMembers.length === 0
+        ? `<tr><td colspan="5" class="px-6 py-8 text-center text-zinc-500">No members found.</td></tr>`
+        : filteredMembers.map((m) => `
+          <tr class="hover:bg-zinc-50">
+            <td class="px-6 py-3.5"><p class="font-medium text-zinc-950">${escapeHtml(m.full_name)}</p><p class="text-[11px] text-zinc-500">${escapeHtml(m.email)}</p></td>
+            <td class="font-mono-tech px-6 py-3.5 text-blue-600">${escapeHtml(m.reg_no)}</td>
+            <td class="px-6 py-3.5 text-zinc-700">${escapeHtml(m.department)} • ${escapeHtml(m.year)}</td>
+            <td class="px-6 py-3.5 text-zinc-700">${escapeHtml(m.primary_track)}</td>
+            <td class="px-6 py-3.5 text-right"><a href="id-card.html?code=${encodeURIComponent(m.member_code)}" target="_blank" class="rounded-full border border-zinc-200 px-3 py-1 text-[11px] font-medium hover:bg-zinc-50">Card →</a></td>
+          </tr>`).join("");
     }
 
-    function renderTable(list) {
-      const tbody = document.getElementById("members-tbody");
-      document.getElementById("showing-count").textContent =
-        `Showing ${list.length} of ${allMembers.length} registered members`;
+    function renderEvents() {
+      const box = document.getElementById("admin-events-list");
+      box.innerHTML = allEvents.length === 0
+        ? `<p class="text-xs text-zinc-500">No events yet. Use the form on the left when you're ready to announce Season 01.</p>`
+        : allEvents.map((ev) => `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-[#f8f9fa] p-4">
+            <div>
+              <p class="text-sm font-semibold text-zinc-950">${escapeHtml(ev.title)}</p>
+              <p class="text-[11px] text-zinc-500">${escapeHtml(ev.event_date)} • ${escapeHtml(ev.venue)} • Cap: ${ev.capacity}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-toggle-ev="${ev.id}" data-pub="${ev.is_published}"
+                class="rounded-full px-3 py-1 text-[11px] font-medium ${ev.is_published ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-700"}">
+                ${ev.is_published ? "Live" : "Draft"}
+              </button>
+              <button data-del-ev="${ev.id}" class="rounded-full border border-red-200 bg-white px-3 py-1 text-[11px] text-red-600 hover:bg-red-50">Delete</button>
+            </div>
+          </div>`).join("");
+    }
 
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-zinc-500">No matching members found.</td></tr>`;
-        return;
+    function renderAdmissions() {
+      const titles = Object.fromEntries(allEvents.map((e) => [e.id, e.title]));
+      const badges = { admitted: "bg-emerald-100 text-emerald-800", pending: "bg-amber-100 text-amber-800", waitlisted: "bg-zinc-200 text-zinc-700" };
+      document.getElementById("admissions-tbody").innerHTML = allRegs.length === 0
+        ? `<tr><td colspan="5" class="px-6 py-8 text-center text-zinc-500">No event RSVPs yet.</td></tr>`
+        : allRegs.map((r) => `
+          <tr class="hover:bg-zinc-50">
+            <td class="px-6 py-3.5"><p class="font-medium text-zinc-950">${escapeHtml(r.full_name)}</p><p class="text-[11px] text-zinc-500">${escapeHtml(r.email)}</p></td>
+            <td class="font-mono-tech px-6 py-3.5 text-blue-600">${escapeHtml(r.reg_no)}</td>
+            <td class="px-6 py-3.5 text-zinc-700">${escapeHtml(titles[r.event_id] || "Event")}</td>
+            <td class="px-6 py-3.5"><span class="rounded-full px-2.5 py-0.5 font-mono-tech text-[10px] uppercase ${badges[r.status] || badges.pending}">${escapeHtml(r.status)}</span></td>
+            <td class="px-6 py-3.5 text-right space-x-1">
+              <button data-reg-id="${r.id}" data-new-status="admitted" class="rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-medium text-white hover:bg-emerald-700">Admit</button>
+              <button data-reg-id="${r.id}" data-new-status="waitlisted" class="rounded-full border border-zinc-300 bg-white px-3 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-50">Waitlist</button>
+            </td>
+          </tr>`).join("");
+    }
+
+    function renderWaitlist() {
+      document.getElementById("waitlist-tbody").innerHTML = allWaitlist.length === 0
+        ? `<tr><td colspan="4" class="px-6 py-8 text-center text-zinc-500">No waitlist entries yet.</td></tr>`
+        : allWaitlist.map((w) => `
+          <tr>
+            <td class="px-6 py-3"><p class="font-medium">${escapeHtml(w.full_name)}</p><p class="text-[11px] text-zinc-500">${escapeHtml(w.email)}</p></td>
+            <td class="font-mono-tech px-6 py-3 text-blue-600">${escapeHtml(w.reg_no)}</td>
+            <td class="px-6 py-3">${escapeHtml(w.department)}</td>
+            <td class="px-6 py-3 text-zinc-600">${escapeHtml(w.preferred_topic)}</td>
+          </tr>`).join("");
+    }
+
+    function renderPartners(partners) {
+      document.getElementById("partners-list").innerHTML = partners.length === 0
+        ? `<p class="text-xs text-zinc-500">No collaborators yet.</p>`
+        : partners.map((p) => `
+          <div class="rounded-2xl border border-zinc-200 bg-[#f8f9fa] p-4">
+            <p class="text-sm font-semibold text-zinc-950">${escapeHtml(p.name)}</p>
+            <p class="mt-1 text-xs text-zinc-600">${escapeHtml(p.description || "")}</p>
+          </div>`).join("");
+    }
+
+    function renderProjects() {
+      const box = document.getElementById("admin-projects-list");
+      const badges = { approved: "bg-emerald-100 text-emerald-800", pending: "bg-amber-100 text-amber-800", rejected: "bg-red-100 text-red-700" };
+      box.innerHTML = allProjects.length === 0
+        ? `<p class="p-8 text-center text-xs text-zinc-500">No project submissions yet.</p>`
+        : allProjects.map((p) => `
+          <div class="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-zinc-950">${escapeHtml(p.title)}</span>
+                <span class="rounded-full px-2 py-0.5 font-mono-tech text-[10px] uppercase ${badges[p.status] || badges.pending}">${escapeHtml(p.status)}</span>
+              </div>
+              <p class="mt-1 text-xs text-zinc-600">${escapeHtml(p.description)}</p>
+              <p class="mt-1 text-[11px] text-zinc-500">${escapeHtml(p.builder_name)} (${escapeHtml(p.reg_no)}) • ${escapeHtml(p.track)} • <a href="${safeUrl(p.project_url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Link</a></p>
+            </div>
+            <div class="flex shrink-0 gap-2">
+              <button data-proj-id="${p.id}" data-proj-status="approved" class="rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-medium text-white hover:bg-emerald-700">Approve</button>
+              <button data-proj-id="${p.id}" data-proj-status="rejected" class="rounded-full border border-red-200 bg-white px-3 py-1.5 text-[11px] text-red-600 hover:bg-red-50">Reject</button>
+            </div>
+          </div>`).join("");
+    }
+
+    // Event Listeners
+    document.getElementById("refresh-btn").addEventListener("click", loadAll);
+    document.getElementById("search-input").addEventListener("input", applyMemberFilters);
+    document.getElementById("filter-dept").addEventListener("input", applyMemberFilters);
+
+    document.getElementById("create-event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.from("events").insert([{
+        title: document.getElementById("ev-title").value.trim(),
+        description: document.getElementById("ev-desc").value.trim(),
+        event_date: document.getElementById("ev-date").value.trim(),
+        capacity: Number(document.getElementById("ev-cap").value || 60),
+        venue: document.getElementById("ev-venue").value.trim(),
+        track: document.getElementById("ev-track").value,
+        is_published: true
+      }]);
+      if (error) showToast(error.message, "error");
+      else { showToast("Event published live!", "success"); e.target.reset(); loadAll(); }
+    });
+
+    document.getElementById("admin-events-list").addEventListener("click", async (e) => {
+      const toggle = e.target.closest("[data-toggle-ev]");
+      if (toggle) {
+        const nextState = toggle.dataset.pub !== "true";
+        const { error } = await supabase.from("events").update({ is_published: nextState }).eq("id", toggle.dataset.toggleEv);
+        if (error) showToast(error.message, "error");
+        else { showToast(nextState ? "Event set to Live" : "Event moved to Draft", "info"); loadAll(); }
       }
-
-      tbody.innerHTML = list
-        .map(
-          (m) => `
-          <tr class="transition hover:bg-white/[0.02]">
-            <td class="px-5 py-3.5">
-              <p class="font-medium text-white">${escapeHtml(m.full_name)}</p>
-              <p class="text-[11px] text-zinc-500">${escapeHtml(m.email)}</p>
-            </td>
-            <td class="font-mono-tech px-5 py-3.5 text-sky-400">${escapeHtml(m.reg_no)}</td>
-            <td class="px-5 py-3.5 text-zinc-300">${escapeHtml(m.department)} • ${escapeHtml(m.year)}</td>
-            <td class="px-5 py-3.5 text-zinc-300">${escapeHtml(m.primary_track)}</td>
-            <td class="font-mono-tech px-5 py-3.5 text-zinc-400">${escapeHtml(m.member_code)}</td>
-            <td class="px-5 py-3.5 text-right">
-              <a href="id-card.html?code=${encodeURIComponent(m.member_code)}" target="_blank"
-                class="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-300 transition hover:border-white/25 hover:text-white">
-                View →
-              </a>
-            </td>
-          </tr>`
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // Filter & Refresh Listeners
-    ["search-input", "filter-dept", "filter-track"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", applyFilters);
-    });
-    document.getElementById("refresh-btn").addEventListener("click", loadAllData);
-
-    // Export Filtered Members to CSV
-    document.getElementById("export-csv-btn").addEventListener("click", () => {
-      if (filteredMembers.length === 0) return;
-      const headers = ["Member ID", "Full Name", "Register No", "Email", "Department", "Year", "Primary Track"];
-      const rows = filteredMembers.map((m) => [
-        m.member_code,
-        m.full_name,
-        m.reg_no,
-        m.email,
-        m.department,
-        m.year,
-        m.primary_track
-      ]);
-      const csv = [headers, ...rows]
-        .map((row) => row.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
-        .join("\n");
-
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `campus-forum-members-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const del = e.target.closest("[data-del-ev]");
+      if (del) {
+        const { error } = await supabase.from("events").delete().eq("id", del.dataset.delEv);
+        if (error) showToast(error.message, "error");
+        else { showToast("Event deleted", "info"); loadAll(); }
+      }
     });
 
-    // Add Collaborator
+    document.getElementById("admissions-tbody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-reg-id]");
+      if (!btn) return;
+      const status = btn.dataset.newStatus;
+      const { error } = await supabase.from("event_registrations").update({ status }).eq("id", btn.dataset.regId);
+      if (error) showToast(error.message, "error");
+      else { showToast(`Updated status to ${status}`, "success"); loadAll(); }
+    });
+
+    document.getElementById("admin-projects-list").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-proj-id]");
+      if (!btn) return;
+      const status = btn.dataset.projStatus;
+      const { error } = await supabase.from("projects").update({ status }).eq("id", btn.dataset.projId);
+      if (error) showToast(error.message, "error");
+      else { showToast(`Project marked ${status}`, "success"); loadAll(); }
+    });
+
     document.getElementById("add-partner-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = document.getElementById("partner-msg");
-      const btn = document.getElementById("add-partner-btn");
-      msg.classList.add("hidden");
-      btn.disabled = true;
-      btn.textContent = "Adding...";
+      const { error } = await supabase.from("collaborators").insert([{
+        name: document.getElementById("partner-name").value.trim(),
+        description: document.getElementById("partner-desc").value.trim(),
+        logo_url: document.getElementById("partner-logo").value.trim() || null
+      }]);
+      if (error) showToast(error.message, "error");
+      else { showToast("Collaborator added!", "success"); e.target.reset(); loadAll(); }
+    });
 
-      const name = document.getElementById("partner-name").value.trim();
-      const description = document.getElementById("partner-desc").value.trim();
+    function downloadCsv(filename, headers, rows) {
+      const csv = [headers, ...rows]
+        .map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = filename;
+      a.click();
+    }
 
-      const { error } = await supabase.from("collaborators").insert([{ name, description }]);
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      downloadCsv("campus-forum-members.csv", ["Member ID", "Name", "Reg No", "Email", "Dept", "Year", "Track"],
+        filteredMembers.map((m) => [m.member_code, m.full_name, m.reg_no, m.email, m.department, m.year, m.primary_track]));
+    });
 
-      if (error) {
-        msg.textContent = error.message || "Insert blocked by Supabase RLS policy.";
-        msg.className = "text-xs text-red-400";
-      } else {
-        msg.textContent = `${name} added to live collaborators.`;
-        msg.className = "text-xs text-emerald-400";
-        document.getElementById("add-partner-form").reset();
-        loadAllData();
-      }
-      msg.classList.remove("hidden");
-      btn.disabled = false;
-      btn.textContent = "+ Add Partner to Homepage";
+    document.getElementById("export-admitted-btn").addEventListener("click", () => {
+      const admitted = allRegs.filter((r) => r.status === "admitted");
+      const titles = Object.fromEntries(allEvents.map((e) => [e.id, e.title]));
+      downloadCsv("admitted-attendees.csv", ["Name", "Reg No", "Email", "Dept", "Event"],
+        admitted.map((r) => [r.full_name, r.reg_no, r.email, r.department, titles[r.event_id] || ""]));
+    });
+
+    document.getElementById("export-waitlist-btn").addEventListener("click", () => {
+      downloadCsv("season-01-waitlist.csv", ["Name", "Reg No", "Email", "Dept", "Preferred Topic"],
+        allWaitlist.map((w) => [w.full_name, w.reg_no, w.email, w.department, w.preferred_topic]));
     });
   </script>
 </body>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Showcase — Campus Tech Forum</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Inter", sans-serif; background: #fff; color: #111318; overflow-x: hidden; }
+    .font-mono-tech { font-family: "JetBrains Mono", monospace; }
+    .form-control { background: #f8f9fa; border: 1px solid #e4e4e7; color: #111318; }
+    .form-control:focus { outline: none; background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+    .skeleton { background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+
+  <header class="sticky top-0 z-50 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+           <a href="index.html" class="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-950">
+        <img src="./assets/skcet.png" alt="SKCET" class="h-9 w-auto object-contain mix-blend-multiply" />
+        <span class="select-none text-base font-light text-zinc-400">×</span>
+        <img src="./assets/siemens-logo.png" alt="Siemens" class="h-5 w-auto object-contain mix-blend-multiply" />
+        <span class="hidden border-l border-zinc-200 pl-2.5 text-xs font-medium text-zinc-600 lg:inline">
+          Campus Tech Forum
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-sm font-medium text-zinc-600 md:flex">
+        <a href="tracks.html" class="hover:text-zinc-950">Tracks</a>
+        <a href="events.html" class="hover:text-zinc-950">Events</a>
+        <a href="showcase.html" class="text-zinc-950">Showcase</a>
+        <a href="id-card.html" class="hover:text-zinc-950">Member Card</a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button data-open-cmd type="button" class="hidden rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-500 lg:inline-block">Ctrl K</button>
+        <button id="open-submit-btn" class="rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-800">+ Submit Project</button>
+        <button data-mobile-toggle aria-label="Menu" class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 md:hidden">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-zinc-200 bg-white px-6 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-zinc-700">
+        <a href="index.html">Home</a>
+        <a href="tracks.html">Tracks & Roadmaps</a>
+        <a href="events.html">Events & Admissions</a>
+        <a href="id-card.html">Member Card</a>
+        <a href="register.html">Join Forum</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-14 space-y-10">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div class="max-w-2xl">
+        <span class="font-mono-tech rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-[11px] font-medium text-purple-700">BUILT BY MEMBERS</span>
+        <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-5xl">Campus Engineering Showcase.</h1>
+        <p class="mt-3 text-base text-zinc-600">Curated hardware, EDA, AI, and web builds submitted by SKCET forum members.</p>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div id="filter-bar" class="flex flex-wrap gap-2">
+      <button data-filter="" class="rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white">All</button>
+      <button data-filter="Siemens EDA & Digital Industries" class="rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">Siemens EDA</button>
+      <button data-filter="Embedded Systems & IoT" class="rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">Embedded & IoT</button>
+      <button data-filter="AI & Edge Computing" class="rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">AI & Edge</button>
+      <button data-filter="Full-Stack & Cloud" class="rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">Software & Cloud</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div id="projects-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-[28px] border border-zinc-200 bg-white p-7"><div class="skeleton h-4 w-24 rounded-full"></div><div class="skeleton mt-4 h-6 w-2/3 rounded"></div><div class="skeleton mt-3 h-4 w-full rounded"></div></div>
+      <div class="rounded-[28px] border border-zinc-200 bg-white p-7"><div class="skeleton h-4 w-24 rounded-full"></div><div class="skeleton mt-4 h-6 w-2/3 rounded"></div><div class="skeleton mt-3 h-4 w-full rounded"></div></div>
+      <div class="rounded-[28px] border border-zinc-200 bg-white p-7"><div class="skeleton h-4 w-24 rounded-full"></div><div class="skeleton mt-4 h-6 w-2/3 rounded"></div><div class="skeleton mt-3 h-4 w-full rounded"></div></div>
+    </div>
+  </main>
+
+  <!-- Submit Project Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/40 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-7 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-purple-600">Showcase Submission</span>
+          <h3 class="mt-1 text-lg font-semibold text-zinc-950">Submit your build</h3>
+        </div>
+        <button id="close-proj-modal" class="rounded-lg px-2 py-1 text-zinc-400 hover:bg-zinc-100">✕</button>
+      </div>
+      <p class="mt-1 text-xs text-zinc-500">Projects appear publicly after quick organizer review in the admin console.</p>
+
+      <form id="project-form" class="mt-5 space-y-3">
+        <input id="p-title" required placeholder="Project Title" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="p-name" required placeholder="Your Name" class="form-control rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="p-reg" required placeholder="Reg No" class="form-control font-mono-tech rounded-xl px-3.5 py-2.5 text-sm uppercase" />
+        </div>
+        <select id="p-track" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm">
+          <option value="Siemens EDA & Digital Industries">Siemens EDA & Digital Industries</option>
+          <option value="Embedded Systems & IoT">Embedded Systems & IoT</option>
+          <option value="AI & Edge Computing">AI & Edge Computing</option>
+          <option value="Full-Stack & Cloud">Full-Stack & Cloud</option>
+        </select>
+        <textarea id="p-desc" rows="3" required placeholder="What does it build or solve? Keep it honest & specific." class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+        <input id="p-url" type="url" required placeholder="https://github.com/username/repo" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        <button type="submit" id="p-submit-btn" class="w-full rounded-full bg-zinc-950 py-3 text-xs font-medium text-white hover:bg-zinc-800">
+          Submit for Review →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module">
+    import { supabase } from "./js/supabase.js";
+    import { escapeHtml, safeUrl, showToast } from "./js/ui.js";
+
+    let allProjects = [];
+    let currentFilter = "";
+
+    async function loadProjects() {
+      const { data } = await supabase
+        .from("projects")
+        .select("*")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+      allProjects = data || [];
+      render();
+    }
+
+    function render() {
+      const grid = document.getElementById("projects-grid");
+      const list = currentFilter ? allProjects.filter((p) => p.track === currentFilter) : allProjects;
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 lg:col-span-3 rounded-[28px] border border-dashed border-zinc-300 bg-[#f8f9fa] p-12 text-center">
+            <h2 class="text-lg font-semibold text-zinc-950">No approved projects in this track yet.</h2>
+            <p class="mt-1 text-sm text-zinc-600">Be the first builder to ship and get featured here.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (p) => `
+          <div class="flex flex-col justify-between rounded-[28px] border border-zinc-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <div>
+              <span class="font-mono-tech rounded-full bg-purple-50 px-3 py-1 text-[10px] font-medium text-purple-700">${escapeHtml(p.track)}</span>
+              <h3 class="mt-4 text-lg font-semibold text-zinc-950">${escapeHtml(p.title)}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600">${escapeHtml(p.description)}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs">
+              <span class="text-zinc-500">By <strong class="text-zinc-800">${escapeHtml(p.builder_name)}</strong></span>
+              <a href="${safeUrl(p.project_url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-600 hover:underline">View →</a>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("filter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll("#filter-bar button").forEach((b) => {
+        b.className = "rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50";
+      });
+      btn.className = "rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white";
+      render();
+    });
+
+    const modal = document.getElementById("project-modal");
+    document.getElementById("open-submit-btn").addEventListener("click", () => {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+    document.getElementById("close-proj-modal").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.getElementById("project-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawUrl = document.getElementById("p-url").value.trim();
+      if (safeUrl(rawUrl) === "#") {
+        showToast("Please enter a valid http:// or https:// link.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("p-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const { error } = await supabase.from("projects").insert([{
+        title: document.getElementById("p-title").value.trim(),
+        builder_name: document.getElementById("p-name").value.trim(),
+        reg_no: document.getElementById("p-reg").value.trim().toUpperCase(),
+        track: document.getElementById("p-track").value,
+        description: document.getElementById("p-desc").value.trim(),
+        project_url: rawUrl,
+        status: "pending"
+      }]);
+
+      if (error) showToast(error.message || "Submission failed.", "error");
+      else {
+        showToast("Submitted! Waiting for admin approval.", "success");
+        document.getElementById("project-form").reset();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      btn.disabled = false;
+      btn.textContent = "Submit for Review →";
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>

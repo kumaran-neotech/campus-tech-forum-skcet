@@ -1,90 +1,152 @@
-import * as THREE from "https://esm.sh/three@0.170.0";
-
 const container = document.getElementById("hero-canvas");
 
 if (container) {
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(
-    45,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    1000
-  );
-  camera.position.z = 6;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  container.appendChild(canvas);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  container.appendChild(renderer.domElement);
+  let width, height, dpr;
+  let particles = [];
+  const mouse = { x: -9999, y: -9999, radius: 190 };
 
-  // Main Group for Smooth Parallax
-  const heroGroup = new THREE.Group();
-  scene.add(heroGroup);
+  // Google Labs vibrant palette
+  const colors = ["#4285F4", "#34A853", "#FBBC05", "#EA4335", "#8B5CF6", "#06B6D4"];
+  const shapes = ["dot", "ring", "plus"];
 
-  // 1. Metallic Inner Core
-  const innerGeo = new THREE.OctahedronGeometry(0.95, 1);
-  const innerMat = new THREE.MeshStandardMaterial({
-    color: 0x051829,
-    emissive: 0x009999,
-    emissiveIntensity: 0.7,
-    metalness: 0.9,
-    roughness: 0.15,
-    flatShading: true,
-  });
-  const innerCore = new THREE.Mesh(innerGeo, innerMat);
-  heroGroup.add(innerCore);
-
-  // 2. Outer Wireframe Geodesic Shell
-  const shellGeo = new THREE.IcosahedronGeometry(1.55, 2);
-  const shellMat = new THREE.MeshBasicMaterial({
-    color: 0x00e5ff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.28,
-  });
-  const outerShell = new THREE.Mesh(shellGeo, shellMat);
-  heroGroup.add(outerShell);
-
-  // 3. Dual Counter-Rotating Orbital Rings
-  const ringMat1 = new THREE.MeshStandardMaterial({
-    color: 0x00e5ff,
-    emissive: 0x00e5ff,
-    emissiveIntensity: 0.6,
-    metalness: 0.8,
-    roughness: 0.2,
-  });
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.018, 16, 120), ringMat1);
-  ring1.rotation.x = Math.PI / 3;
-  heroGroup.add(ring1);
-
-  const ringMat2 = new THREE.MeshStandardMaterial({
-    color: 0x009999,
-    emissive: 0x00bfa5,
-    emissiveIntensity: 0.5,
-    metalness: 0.8,
-    roughness: 0.2,
-  });
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.014, 16, 120), ringMat2);
-  ring2.rotation.y = Math.PI / 4;
-  ring2.rotation.x = -Math.PI / 3.5;
-  heroGroup.add(ring2);
-
-  // 4. Depth Particle Field
-  const particleCount = 500;
-  const posArray = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount * 3; i++) {
-    posArray[i] = (Math.random() - 0.5) * 11;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = container.clientWidth;
+    height = container.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initParticles();
   }
-  const particleGeo = new THREE.BufferGeometry();
-  particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
-  const particleMat = new THREE.PointsMaterial({
-    size: 0.028,
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.7,
-  });
-  const particles = new THREE.Points(particleGeo, particleMat);
-  scene.add(particles);
 
-  // Lighting Setup
-  scene.add(new THREE
+  function initParticles() {
+    particles = [];
+    const count = Math.min(Math.floor((width * height) / 9000), 95);
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      particles.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -Math.random() * 0.65 - 0.2, // noticeable antigravity lift
+        size: Math.random() * 5 + 2.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+        alpha: Math.random() * 0.5 + 0.35,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+      });
+    }
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+
+  window.addEventListener("mouseleave", () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  // Click anywhere in hero for an antigravity shockwave burst
+  const heroSection = container.closest("section");
+  if (heroSection) {
+    heroSection.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+
+      for (const p of particles) {
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 280 && dist > 0) {
+          const force = (280 - dist) / 280;
+          const angle = Math.atan2(dy, dx);
+          p.vx += Math.cos(angle) * force * 12;
+          p.vy += Math.sin(angle) * force * 12;
+        }
+      }
+    });
+  }
+
+  function drawShape(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.strokeStyle = p.color;
+
+    if (p.shape === "dot") {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.shape === "ring") {
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size + 1.5, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      // Tiny Labs-style plus sign
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-p.size, 0);
+      ctx.lineTo(p.size, 0);
+      ctx.moveTo(0, -p.size);
+      ctx.lineTo(0, p.size);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Cursor repulsion physics
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < mouse.radius && dist > 0) {
+        const force = (mouse.radius - dist) / mouse.radius;
+        const angle = Math.atan2(dy, dx);
+        p.vx += Math.cos(angle) * force * 0.9;
+        p.vy += Math.sin(angle) * force * 0.9;
+      }
+
+      // Apply velocity & smooth damping back to antigravity float
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.96;
+      p.vy = p.vy * 0.96 - 0.025; // keeps gentle upward float
+      p.rotation += p.rotSpeed;
+
+      // Wrap around edges
+      if (p.y < -20) p.y = height + 20;
+      if (p.y > height + 20) p.y = -20;
+      if (p.x < -20) p.x = width + 20;
+      if (p.x > width + 20) p.x = -20;
+
+      drawShape(p);
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  animate();
+}

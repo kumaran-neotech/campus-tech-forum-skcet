@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,254 +7,468 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507;
-      color: #f4f4f5;
+      background-color: #ffffff;
+      color: #111318;
+      overflow-x: hidden;
     }
     .font-mono-tech {
       font-family: "JetBrains Mono", monospace;
     }
-    .bg-dots {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+
+    /* Ambient Drifting Google Labs Blobs */
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.08); }
+      66% { transform: translate(-30px, 25px) scale(0.95); }
     }
-    .surface-card {
-      background-color: #090a0f;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    .labs-blob {
+      animation: blobDrift 14s ease-in-out infinite;
     }
-    .surface-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      background-color: #0c0e15;
-      transform: translateY(-2px);
+    .labs-blob-delay {
+      animation: blobDrift 18s ease-in-out infinite reverse;
+    }
+
+    /* Bold Hero Staggered Spring Entrance */
+    @keyframes heroPop {
+      from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(36px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: heroPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.16s; }
+    .d3 { animation-delay: 0.28s; }
+    .d4 { animation-delay: 0.4s; }
+    .d5 { animation-delay: 0.52s; }
+
+    /* Floating Experiment Chips */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-chip-1 { animation: floatY 5s ease-in-out infinite; }
+    .float-chip-2 { animation: floatY 6.2s ease-in-out infinite 0.8s; }
+    .float-chip-3 { animation: floatY 5.6s ease-in-out infinite 1.4s; }
+    .float-chip-4 { animation: floatY 6.8s ease-in-out infinite 0.4s; }
+
+    /* Infinite Kinetic Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Dramatic Blur-to-Sharp Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(44px) scale(0.96);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Magnetic Tilt Card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 28px 55px -20px rgba(17, 19, 24, 0.16);
+    }
+
+    /* Tactile Pill Buttons */
+    .btn-pill {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+    }
+    .btn-pill:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px -10px rgba(17, 19, 24, 0.25);
+    }
+    .btn-pill:active {
+      transform: translateY(0) scale(0.98);
     }
   </style>
 </head>
-<body class="relative min-h-screen overflow-x-hidden antialiased selection:bg-sky-400 selection:text-slate-950">
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Background Layer -->
-  <div class="bg-dots pointer-events-none fixed inset-0 z-0"></div>
-  <div class="pointer-events-none fixed left-1/2 top-0 z-0 h-[460px] w-[780px] -translate-x-1/2 rounded-full bg-sky-500/[0.07] blur-[140px]"></div>
-
-  <!-- Sticky Glass Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
+  <!-- Frosted Glass Navbar -->
+  <header class="sticky top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="index.html" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
-        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+      <a href="index.html" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-950">
+        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-950 text-[11px] font-bold text-white">C</span>
         Campus Tech Forum
       </a>
 
-      <div class="hidden items-center gap-8 text-xs font-medium text-zinc-400 md:flex">
-        <a href="#tracks" class="transition hover:text-white">Focus Areas</a>
-        <a href="#collaborators" class="transition hover:text-white">Collaborators</a>
-        <a href="id-card.html" class="transition hover:text-white">Member Card</a>
+      <div class="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex">
+        <a href="#tracks" class="transition hover:text-zinc-950">Experiments & Tracks</a>
+        <a href="#collaborators" class="transition hover:text-zinc-950">Collaborators</a>
+        <a href="id-card.html" class="transition hover:text-zinc-950">Member Card</a>
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="id-card.html" class="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-white/25 md:hidden">
-          My Card
-        </a>
         <a href="register.html"
-          class="rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
-          Join Forum →
+          class="btn-pill rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-medium text-white hover:bg-zinc-800">
+          Join Forum
         </a>
       </div>
     </nav>
   </header>
 
-  <main class="relative z-10">
-    <!-- Hero Section -->
-    <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-12 md:grid-cols-12 md:pt-20">
-      <div class="md:col-span-6">
-        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          <span class="font-mono-tech text-[11px] text-zinc-300">2026–27 Cohort Open</span>
-        </div>
+  <!-- ANTIGRAVITY × GOOGLE LABS HERO -->
+  <section class="relative overflow-hidden border-b border-black/[0.06] bg-white">
+    <!-- Drifting Pastel Labs Blobs -->
+    <div class="labs-blob pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full bg-blue-400/15 blur-[100px]"></div>
+    <div class="labs-blob-delay pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-emerald-400/15 blur-[100px]"></div>
+    <div class="labs-blob pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-amber-300/15 blur-[100px]"></div>
 
-        <h1 class="mt-6 text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-          Where campus builders meet
-          <span class="bg-gradient-to-r from-sky-300 via-cyan-200 to-zinc-100 bg-clip-text text-transparent">
-            global engineering.
+    <!-- Interactive Antigravity Canvas -->
+    <div id="hero-canvas" class="pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Floating Parallax Experiment Chips (Desktop) -->
+    <div class="pointer-events-none absolute inset-0 z-10 mx-auto hidden max-w-6xl lg:block">
+      <div data-depth="22" class="parallax-chip absolute left-10 top-24">
+        <div class="float-chip-1 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-medium text-blue-700 shadow-lg backdrop-blur">
+          ⚡ Siemens EDA
+        </div>
+      </div>
+      <div data-depth="-18" class="parallax-chip absolute right-12 top-28">
+        <div class="float-chip-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-2 text-xs font-medium text-emerald-700 shadow-lg backdrop-blur">
+          ✦ Edge AI & Agents
+        </div>
+      </div>
+      <div data-depth="16" class="parallax-chip absolute bottom-28 left-16">
+        <div class="float-chip-3 rounded-full border border-amber-200 bg-white/90 px-4 py-2 text-xs font-medium text-amber-700 shadow-lg backdrop-blur">
+          ◈ Embedded & IoT
+        </div>
+      </div>
+      <div data-depth="-24" class="parallax-chip absolute bottom-32 right-16">
+        <div class="float-chip-4 rounded-full border border-purple-200 bg-white/90 px-4 py-2 text-xs font-medium text-purple-700 shadow-lg backdrop-blur">
+          ▲ Cloud & Full-Stack
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Center Content -->
+    <div class="relative z-20 mx-auto flex max-w-4xl flex-col items-center px-6 pb-24 pt-24 text-center md:pb-32 md:pt-32">
+      <div class="hero-anim d1">
+        <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
           </span>
-        </h1>
-
-        <p class="mt-5 max-w-lg text-base leading-relaxed text-zinc-400">
-          A student-led engineering forum collaborating with Siemens and leading industry ecosystems.
-          Build real hardware, EDA, and software systems alongside peers across departments.
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="register.html"
-            class="rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200">
-            Join the Forum →
-          </a>
-          <a href="id-card.html"
-            class="rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.06]">
-            Get Member Card
-          </a>
-        </div>
-
-        <!-- Live Metrics -->
-        <div class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/[0.07] pt-6">
-          <div>
-            <p id="stat-members" class="font-mono-tech text-2xl font-semibold text-white">--</p>
-            <p class="mt-0.5 text-xs text-zinc-500">Members Joined</p>
-          </div>
-          <div>
-            <p id="stat-partners" class="font-mono-tech text-2xl font-semibold text-sky-400">--</p>
-            <p class="mt-0.5 text-xs text-zinc-500">Collaborators</p>
-          </div>
-          <div>
-            <p class="font-mono-tech text-2xl font-semibold text-white">4</p>
-            <p class="mt-0.5 text-xs text-zinc-500">Core Tracks</p>
-          </div>
+          <span class="font-mono-tech text-[11px] font-medium text-zinc-700">2026–27 COHORT OPEN • CLICK ANYWHERE TO PULSE</span>
         </div>
       </div>
 
-      <!-- 3D WebGL Canvas -->
-      <div class="relative md:col-span-6">
-        <div class="pointer-events-none absolute inset-0 rounded-full bg-sky-500/[0.08] blur-[100px]"></div>
-        <div id="hero-canvas" class="relative h-[380px] w-full md:h-[500px]"></div>
-        <p class="font-mono-tech text-center text-[10px] uppercase tracking-widest text-zinc-600">
-          Interactive WebGL Core • Move cursor to inspect
-        </p>
-      </div>
-    </section>
+      <h1 class="hero-anim d2 mt-7 text-5xl font-semibold leading-[1.03] tracking-[-0.04em] text-zinc-950 sm:text-6xl md:text-7xl">
+        Where campus builders
+        <span class="bg-gradient-to-r from-blue-600 via-teal-500 to-indigo-600 bg-clip-text text-transparent">
+          experiment & ship.
+        </span>
+      </h1>
 
-    <!-- Bento Grid Focus Areas -->
-    <section id="tracks" class="mx-auto max-w-6xl px-6 py-20">
-      <div class="max-w-xl">
-        <p class="font-mono-tech text-xs font-medium uppercase tracking-widest text-sky-400">Focus Areas</p>
-        <h2 class="mt-2 text-3xl font-semibold tracking-[-0.02em] text-white md:text-4xl">
-          Built like a real engineering org.
-        </h2>
-      </div>
+      <p class="hero-anim d3 mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 md:text-xl">
+        A student-led engineering lab collaborating with Siemens and global tech ecosystems. Build real hardware, EDA workflows, and AI systems across departments.
+      </p>
 
-      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="surface-card rounded-2xl p-7 md:col-span-2">
-          <span class="font-mono-tech text-[11px] text-sky-400">01 / INDUSTRY WORKFLOWS</span>
-          <h3 class="mt-3 text-lg font-semibold text-white">Siemens EDA & Digital Industries</h3>
-          <p class="mt-2 max-w-lg text-sm leading-relaxed text-zinc-400">
-            Hands-on exposure to industrial design tools, digital twins, and EDA workflows used by production engineering teams—designed to scale as more partner companies join.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-7">
-          <span class="font-mono-tech text-[11px] text-emerald-400">02 / CREDENTIALS</span>
-          <h3 class="mt-3 text-lg font-semibold text-white">Instant Member Card</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            Every registered member gets an auto-generated digital member card ready to download and share.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-7">
-          <span class="font-mono-tech text-[11px] text-zinc-400">03 / HARDWARE & EDGE</span>
-          <h3 class="mt-3 text-lg font-semibold text-white">Embedded, IoT & Edge AI</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
-            From microcontroller prototyping to running local AI agents on edge hardware through peer-led build sprints.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-7 md:col-span-2">
-          <span class="font-mono-tech text-[11px] text-zinc-400">04 / COMMUNITY</span>
-          <h3 class="mt-3 text-lg font-semibold text-white">Cross-Department Collaboration</h3>
-          <p class="mt-2 max-w-lg text-sm leading-relaxed text-zinc-400">
-            Bringing together students from ECE, CSE, EEE, IT, and Mechanical to ship real projects for hackathons, research, and industry showcases.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dynamic Collaborators Section -->
-    <section id="collaborators" class="mx-auto max-w-6xl px-6 py-16">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p class="font-mono-tech text-xs font-medium uppercase tracking-widest text-sky-400">Collaborators</p>
-          <h2 class="mt-2 text-3xl font-semibold tracking-[-0.02em] text-white">Active Partner Ecosystem</h2>
-        </div>
-        <a href="register.html" class="text-xs font-medium text-zinc-400 transition hover:text-white">
-          Join a collaborator track →
+      <div class="hero-anim d4 mt-10 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="register.html"
+          class="btn-pill rounded-full bg-zinc-950 px-8 py-4 text-sm font-medium text-white hover:bg-zinc-800">
+          Join the Forum →
+        </a>
+        <a href="id-card.html"
+          class="btn-pill rounded-full border border-zinc-300 bg-white/90 px-8 py-4 text-sm font-medium text-zinc-900 backdrop-blur hover:border-zinc-400 hover:bg-zinc-50">
+          View Member Card
         </a>
       </div>
 
-      <div id="collaborators-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="surface-card rounded-2xl p-6 text-sm text-zinc-500">
+      <!-- Animated Live Metrics Strip -->
+      <div class="hero-anim d5 mt-16 flex flex-wrap items-center justify-center gap-10 rounded-3xl border border-zinc-200/80 bg-white/80 px-10 py-5 shadow-sm backdrop-blur-md">
+        <div class="text-center">
+          <p id="stat-members" class="font-mono-tech text-2xl font-semibold text-zinc-950">0</p>
+          <p class="mt-0.5 text-xs text-zinc-500">Members Joined</p>
+        </div>
+        <div class="h-8 w-px bg-zinc-200"></div>
+        <div class="text-center">
+          <p id="stat-partners" class="font-mono-tech text-2xl font-semibold text-blue-600">0</p>
+          <p class="mt-0.5 text-xs text-zinc-500">Industry Partners</p>
+        </div>
+        <div class="h-8 w-px bg-zinc-200"></div>
+        <div class="text-center">
+          <p class="font-mono-tech text-2xl font-semibold text-zinc-950">4</p>
+          <p class="mt-0.5 text-xs text-zinc-500">Active Tracks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE LABS KINETIC MARQUEE RIBBON -->
+  <div class="overflow-hidden border-b border-zinc-200 bg-zinc-950 py-3.5 text-white">
+    <div class="marquee-track flex items-center gap-10 font-mono-tech text-xs uppercase tracking-widest text-zinc-300">
+      <span>✦ Siemens EDA & Digital Twins</span>
+      <span class="text-blue-400">•</span>
+      <span>⚡ Embedded Systems & Microcontrollers</span>
+      <span class="text-emerald-400">•</span>
+      <span>◈ On-Device Edge AI</span>
+      <span class="text-amber-400">•</span>
+      <span>▲ Full-Stack & Cloud Deployments</span>
+      <span class="text-purple-400">•</span>
+      <span>✦ Cross-Department Build Sprints</span>
+      <span class="text-blue-400">•</span>
+      <!-- Duplicate for seamless loop -->
+      <span>✦ Siemens EDA & Digital Twins</span>
+      <span class="text-blue-400">•</span>
+      <span>⚡ Embedded Systems & Microcontrollers</span>
+      <span class="text-emerald-400">•</span>
+      <span>◈ On-Device Edge AI</span>
+      <span class="text-amber-400">•</span>
+      <span>▲ Full-Stack & Cloud Deployments</span>
+      <span class="text-purple-400">•</span>
+      <span>✦ Cross-Department Build Sprints</span>
+      <span class="text-blue-400">•</span>
+    </div>
+  </div>
+
+  <!-- PLAYFUL LABS × ANTIGRAVITY BENTO GRID -->
+  <section id="tracks" class="mx-auto max-w-6xl px-6 py-24">
+    <div class="reveal max-w-2xl">
+      <p class="font-mono-tech text-xs font-medium uppercase tracking-widest text-blue-600">Active Experiments & Tracks</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-5xl">
+        Move from classroom theory to production systems.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+      <!-- Card 1: Soft Blue Labs Tint -->
+      <div class="reveal tilt-card rounded-[28px] border border-blue-200/70 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-9 md:col-span-7">
+        <span class="font-mono-tech inline-block rounded-full bg-blue-100 px-3 py-1 text-[11px] font-medium text-blue-700">
+          01 / INDUSTRY WORKFLOWS
+        </span>
+        <h3 class="mt-5 text-2xl font-semibold tracking-tight text-zinc-950">Siemens EDA & Digital Industries</h3>
+        <p class="mt-3 max-w-lg text-sm leading-relaxed text-zinc-600">
+          Hands-on pathways in industrial design, digital twins, and EDA tooling used by real engineering teams—built to expand seamlessly as new partners join.
+        </p>
+      </div>
+
+      <!-- Card 2: High-Contrast Obsidian Card -->
+      <div class="reveal tilt-card rounded-[28px] border border-zinc-800 bg-zinc-950 p-9 text-white md:col-span-5" style="transition-delay: 0.1s;">
+        <span class="font-mono-tech inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-sky-300">
+          02 / CREDENTIALS
+        </span>
+        <h3 class="mt-5 text-2xl font-semibold tracking-tight text-white">Instant Member Card</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+          Register once and automatically generate your high-resolution digital member card ready to download and share.
+        </p>
+        <a href="id-card.html" class="mt-7 inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 transition hover:text-sky-300">
+          Generate your card <span>→</span>
+        </a>
+      </div>
+
+      <!-- Card 3: Soft Mint Labs Tint -->
+      <div class="reveal tilt-card rounded-[28px] border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-9 md:col-span-5" style="transition-delay: 0.08s;">
+        <span class="font-mono-tech inline-block rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-medium text-emerald-700">
+          03 / HARDWARE & EDGE
+        </span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-950">Embedded, IoT & Edge AI</h3>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+          Prototype on microcontrollers, sensors, and local AI models through peer-led labs and weekend build sprints.
+        </p>
+      </div>
+
+      <!-- Card 4: Soft Violet/Amber Labs Tint -->
+      <div class="reveal tilt-card rounded-[28px] border border-purple-200/70 bg-gradient-to-br from-purple-50 via-white to-amber-50/60 p-9 md:col-span-7" style="transition-delay: 0.16s;">
+        <span class="font-mono-tech inline-block rounded-full bg-purple-100 px-3 py-1 text-[11px] font-medium text-purple-700">
+          04 / COMMUNITY
+        </span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight text-zinc-950">Cross-Department Collaboration</h3>
+        <p class="mt-3 max-w-lg text-sm leading-relaxed text-zinc-600">
+          Uniting builders across ECE, CSE, EEE, IT, and Mechanical to ship real projects for hackathons, research, and industry showcases.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC COLLABORATORS -->
+  <section id="collaborators" class="border-t border-zinc-200/80 bg-[#f8f9fa] py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono-tech text-xs font-medium uppercase tracking-widest text-blue-600">Ecosystem</p>
+          <h2 class="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-4xl">Active Collaborators</h2>
+        </div>
+        <a href="register.html" class="text-sm font-medium text-zinc-600 transition hover:text-zinc-950">
+          Join a partner track →
+        </a>
+      </div>
+
+      <div id="collaborators-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-3xl border border-zinc-200 bg-white p-7 text-sm text-zinc-500">
           Loading collaborators...
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Clean Bottom CTA -->
-    <section class="mx-auto max-w-6xl px-6 py-16">
-      <div class="surface-card flex flex-col items-start justify-between gap-6 rounded-2xl p-8 sm:flex-row sm:items-center sm:p-10">
-        <div>
-          <h2 class="text-2xl font-semibold tracking-tight text-white">Ready to build with us?</h2>
-          <p class="mt-1.5 text-sm text-zinc-400">Register in under a minute to join the 2026–27 forum directory.</p>
-        </div>
-        <a href="register.html"
-          class="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200">
-          Register Now →
-        </a>
-      </div>
-    </section>
-  </main>
+  <!-- BOTTOM CTA -->
+  <section class="reveal mx-auto max-w-6xl px-6 py-24 text-center">
+    <h2 class="text-3xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-5xl">
+      Ready to start building?
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-base text-zinc-600">
+      Registration takes less than a minute. Join the 2026–27 forum directory and unlock your member card.
+    </p>
+    <div class="mt-8">
+      <a href="register.html"
+        class="btn-pill inline-block rounded-full bg-zinc-950 px-8 py-4 text-sm font-medium text-white hover:bg-zinc-800">
+        Join Campus Tech Forum →
+      </a>
+    </div>
+  </section>
 
-  <!-- Minimal Footer -->
-  <footer class="relative z-10 mt-10 border-t border-white/[0.06] py-8">
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-200 py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-zinc-500 sm:flex-row">
       <p>© 2026 Campus Tech Forum. Student-led engineering community.</p>
       <div class="flex items-center gap-6">
-        <a href="register.html" class="transition hover:text-zinc-300">Register</a>
-        <a href="id-card.html" class="transition hover:text-zinc-300">Member Card</a>
+        <a href="register.html" class="transition hover:text-zinc-950">Register</a>
+        <a href="id-card.html" class="transition hover:text-zinc-950">Member Card</a>
+        <a href="admin.html" class="transition hover:text-zinc-950">Admin</a>
       </div>
     </div>
   </footer>
 
-  <!-- 3D Scene -->
+  <!-- Interactive Antigravity Physics -->
   <script type="module" src="./js/hero3d.js"></script>
 
-  <!-- Live Supabase Metrics & Collaborators -->
+  <!-- Motion Engine + Live Supabase Data -->
   <script type="module">
     import { supabase } from "./js/supabase.js";
 
+    // 1. Floating Chips Mouse Parallax
+    const chips = document.querySelectorAll(".parallax-chip");
+    window.addEventListener("mousemove", (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      chips.forEach((chip) => {
+        const depth = Number(chip.dataset.depth || 15);
+        chip.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0)`;
+      });
+    });
+
+    // 2. 3D Magnetic Tilt on Cards
+    function attachTilt(cards) {
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -8;
+          const ry = ((x / rect.width) - 0.5) * 8;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      });
+    }
+    attachTilt(document.querySelectorAll(".tilt-card"));
+
+    // 3. Blur-to-Sharp Scroll Reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    function observeReveals() {
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }
+    observeReveals();
+
+    // 4. Smooth Number Counter
+    function animateCount(el, target) {
+      const duration = 900;
+      const startTime = performance.now();
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // 5. Load Live Supabase Data
     async function loadData() {
       const grid = document.getElementById("collaborators-grid");
       const { data: partners } = await supabase.from("collaborators").select("*");
 
       if (partners && partners.length > 0) {
-        document.getElementById("stat-partners").textContent = partners.length;
+        animateCount(document.getElementById("stat-partners"), partners.length);
         grid.innerHTML = partners
           .map(
-            (c) => `
-            <div class="surface-card rounded-2xl p-6">
+            (c, i) => `
+            <div class="reveal tilt-card rounded-[28px] border border-zinc-200 bg-white p-8" style="transition-delay: ${i * 0.08}s;">
               <div class="flex items-center justify-between">
-                <h3 class="text-base font-semibold tracking-tight text-white">${c.name}</h3>
-                <span class="font-mono-tech rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[10px] uppercase text-sky-400">
+                <h3 class="text-lg font-semibold tracking-tight text-zinc-950">${c.name}</h3>
+                <span class="font-mono-tech rounded-full bg-blue-50 px-3 py-1 text-[10px] font-medium uppercase text-blue-700">
                   Partner
                 </span>
               </div>
-              <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">${c.description || "Industry Collaboration Track"}</p>
+              <p class="mt-3 text-sm leading-relaxed text-zinc-600">${c.description || "Industry Collaboration Track"}</p>
             </div>`
           )
           .join("");
       } else {
-        document.getElementById("stat-partners").textContent = "1";
+        animateCount(document.getElementById("stat-partners"), 1);
         grid.innerHTML = `
-          <div class="surface-card rounded-2xl p-6">
+          <div class="reveal tilt-card rounded-[28px] border border-zinc-200 bg-white p-8">
             <div class="flex items-center justify-between">
-              <h3 class="text-base font-semibold text-white">Siemens</h3>
-              <span class="font-mono-tech rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[10px] uppercase text-sky-400">Partner</span>
+              <h3 class="text-lg font-semibold text-zinc-950">Siemens</h3>
+              <span class="font-mono-tech rounded-full bg-blue-50 px-3 py-1 text-[10px] font-medium uppercase text-blue-700">Partner</span>
             </div>
-            <p class="mt-2.5 text-sm text-zinc-400">Digital Industries, EDA & Industrial Engineering Collaboration.</p>
+            <p class="mt-3 text-sm text-zinc-600">Digital Industries, EDA & Industrial Engineering Collaboration.</p>
           </div>`;
       }
 
+      observeReveals();
+      attachTilt(grid.querySelectorAll(".tilt-card"));
+
       const { count } = await supabase.from("members").select("*", { count: "exact", head: true });
-      document.getElementById("stat-members").textContent = count !== null ? count : "0";
+      animateCount(document.getElementById("stat-members"), count || 0);
     }
 
     loadData();

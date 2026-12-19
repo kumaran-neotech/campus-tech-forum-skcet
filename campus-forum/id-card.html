@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Card — Campus Tech Forum</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050507;
+      color: #f4f4f5;
+    }
+    .font-mono-tech {
+      font-family: "JetBrains Mono", monospace;
+    }
+    .bg-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%);
+    }
+    .card-scene {
+      perspective: 1100px;
+    }
+    .member-card {
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      background: linear-gradient(155deg, #10131c 0%, #090a0f 55%, #07141c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+    .card-glare {
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 30%,
+        transparent 65%
+      );
+    }
+    .card-grid-accent {
+      background-size: 24px 24px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden px-4 py-12 antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Background -->
+  <div class="bg-dots pointer-events-none fixed inset-0 z-0"></div>
+  <div class="pointer-events-none fixed left-1/2 top-1/2 z-0 h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/[0.08] blur-[130px]"></div>
+
+  <!-- Top Bar -->
+  <div class="relative z-10 mb-7 flex w-full max-w-[380px] items-center justify-between">
+    <a href="index.html" class="text-xs font-medium text-zinc-400 transition hover:text-white">
+      ← Back to Home
+    </a>
+    <span class="font-mono-tech text-[11px] text-zinc-500">MEMBER CREDENTIAL</span>
+  </div>
+
+  <!-- Lookup Fallback (Shown only if opened without ?code=...) -->
+  <div id="lookup-box" class="relative z-10 hidden w-full max-w-[380px] rounded-2xl border border-white/10 bg-[#090a0f] p-7">
+    <h1 class="text-lg font-semibold tracking-tight text-white">Find your Member Card</h1>
+    <p class="mt-1 text-xs text-zinc-400">Enter your college register number to generate your card.</p>
+    <form id="lookup-form" class="mt-5 space-y-3">
+      <input type="text" id="lookup-reg" required placeholder="e.g. 25EC091"
+        class="font-mono-tech w-full rounded-xl border border-white/10 bg-[#0c0d12] px-3.5 py-2.5 text-sm uppercase text-white placeholder-zinc-600 focus:border-sky-400 focus:outline-none" />
+      <p id="lookup-err" class="hidden text-xs text-red-400"></p>
+      <button type="submit"
+        class="w-full rounded-xl bg-white py-2.5 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200">
+        Load Member Card →
+      </button>
+    </form>
+  </div>
+
+  <!-- Card Wrapper -->
+  <div id="card-wrapper" class="relative z-10 w-full max-w-[380px]">
+    <div class="card-scene">
+      <div id="member-card" class="member-card relative overflow-hidden rounded-[22px] p-7">
+        <!-- Subtle Grid & Interactive Sheen -->
+        <div class="card-grid-accent pointer-events-none absolute inset-0 opacity-70"></div>
+        <div id="card-glare" class="card-glare pointer-events-none absolute inset-0"></div>
+
+        <!-- Top Accent Line -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"></div>
+
+        <!-- Header -->
+        <div class="relative z-10 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+            <span class="text-xs font-semibold tracking-tight text-white">Campus Tech Forum</span>
+          </div>
+          <span class="font-mono-tech rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-zinc-300">
+            2026–27
+          </span>
+        </div>
+
+        <!-- Identity Block -->
+        <div class="relative z-10 mt-8 flex items-center gap-4">
+          <div id="member-initials"
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/10 font-mono-tech text-lg font-semibold text-sky-300">
+            --
+          </div>
+          <div class="min-w-0">
+            <h1 id="member-name" class="truncate text-xl font-semibold tracking-tight text-white">Loading...</h1>
+            <p id="member-reg" class="font-mono-tech mt-0.5 text-xs text-sky-400">---</p>
+          </div>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="relative z-10 mt-7 grid grid-cols-2 gap-3 border-y border-white/[0.07] py-4">
+          <div>
+            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Department</p>
+            <p id="member-dept" class="mt-1 text-xs font-medium text-zinc-200">---</p>
+          </div>
+          <div>
+            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Cohort Year</p>
+            <p id="member-year" class="mt-1 text-xs font-medium text-zinc-200">---</p>
+          </div>
+          <div class="col-span-2 pt-1">
+            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Primary Track</p>
+            <p id="member-track" class="mt-1 text-xs font-medium text-white">---</p>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="relative z-10 mt-5 flex items-end justify-between">
+          <div>
+            <p class="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500">Member ID</p>
+            <p id="member-code" class="font-mono-tech mt-0.5 text-xs font-semibold tracking-wider text-zinc-200">
+              FRM-2026-0000
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span class="font-mono-tech text-[10px] font-medium uppercase text-emerald-300">Active Member</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-6 flex gap-3">
+      <button id="download-btn"
+        class="flex-1 rounded-xl bg-white py-3 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
+        Download Card (PNG)
+      </button>
+      <a href="register.html"
+        class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-medium text-zinc-300 transition hover:border-white/20 hover:text-white">
+        New
+      </a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from "./js/supabase.js";
+    import { toPng } from "https://esm.sh/html-to-image@1.11.11";
+
+    const card = document.getElementById("member-card");
+    const glare = document.getElementById("card-glare");
+    const cardWrapper = document.getElementById("card-wrapper");
+    const lookupBox = document.getElementById("lookup-box");
+
+    // Subtle 3D Tilt
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = ((x / rect.width) - 0.5) * 14;
+      const rotateX = ((y / rect.height) - 0.5) * -14;
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      glare.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+      glare.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    function getInitials(name) {
+      return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((n) => n[0].toUpperCase())
+        .join("");
+    }
+
+    let currentCode = new URLSearchParams(window.location.search).get("code");
+
+    async function renderMember(member) {
+      document.getElementById("member-name").textContent = member.full_name;
+      document.getElementById("member-initials").textContent = getInitials(member.full_name);
+      document.getElementById("member-reg").textContent = member.reg_no;
+      document.getElementById("member-dept").textContent = member.department;
+      document.getElementById("member-year").textContent = member.year;
+      document.getElementById("member-track").textContent = member.primary_track;
+      document.getElementById("member-code").textContent = member.member_code;
+      currentCode = member.member_code;
+
+      lookupBox.classList.add("hidden");
+      cardWrapper.classList.remove("hidden");
+    }
+
+    async function init() {
+      if (!currentCode) {
+        cardWrapper.classList.add("hidden");
+        lookupBox.classList.remove("hidden");
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("members")
+        .select("*")
+        .eq("member_code", currentCode)
+        .maybeSingle();
+
+      if (error || !data) {
+        cardWrapper.classList.add("hidden");
+        lookupBox.classList.remove("hidden");
+        return;
+      }
+
+      renderMember(data);
+    }
+
+    init();
+
+    // Direct Lookup by Register Number
+    document.getElementById("lookup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("lookup-err");
+      errEl.classList.add("hidden");
+      const reg = document.getElementById("lookup-reg").value.trim().toUpperCase();
+
+      const { data, error } = await supabase
+        .from("members")
+        .select("*")
+        .eq("reg_no", reg)
+        .maybeSingle();
+
+      if (error || !data) {
+        errEl.textContent = "No member found with that Register Number.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      window.history.replaceState({}, "", `id-card.html?code=${encodeURIComponent(data.member_code)}`);
+      renderMember(data);
+    });
+
+    // High-Res PNG Download
+    document.getElementById("download-btn").addEventListener("click", async () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg)";
+      const dataUrl = await toPng(card, { pixelRatio: 3, cacheBust: true });
+      const link = document.createElement("a");
+      link.download = `${currentCode || "forum-member"}-card.png`;
+      link.href = dataUrl;
+      link.click();
+    });
+  </script>
+</body>
+</html>

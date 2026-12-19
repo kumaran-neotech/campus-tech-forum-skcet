@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join — Campus Tech Forum</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050507;
+      color: #f4f4f5;
+    }
+    .font-mono-tech {
+      font-family: "JetBrains Mono", monospace;
+    }
+    /* Subtle architectural dot grid */
+    .bg-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 10%, #000 35%, transparent 100%);
+    }
+    /* Prevent Chrome white autofill flash */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0px 1000px #0c0d12 inset !important;
+      -webkit-text-fill-color: #f4f4f5 !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    .form-control {
+      background-color: #0c0d12;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f4f4f5;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .form-control:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      background-color: #0f1117;
+    }
+    /* Custom Track Radio Cards */
+    .track-option input:checked + div {
+      border-color: rgba(56, 189, 248, 0.75);
+      background-color: rgba(56, 189, 248, 0.07);
+    }
+    .track-option input:checked + div .track-dot {
+      border-color: #38bdf8;
+      background-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Background Layer -->
+  <div class="bg-dots pointer-events-none fixed inset-0 z-0"></div>
+  <div class="pointer-events-none fixed left-1/2 top-0 z-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-sky-500/[0.07] blur-[130px]"></div>
+
+  <!-- Minimal Top Navigation -->
+  <header class="relative z-20 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
+        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+        Campus Tech Forum
+      </a>
+      <a href="index.html" class="text-xs font-medium text-zinc-400 transition hover:text-white">
+        ← Back to Home
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Split Layout -->
+  <main class="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-12 lg:grid-cols-12 lg:gap-16 lg:py-20">
+
+    <!-- LEFT COLUMN: Product-Grade Value Proposition -->
+    <section class="flex flex-col justify-between lg:col-span-5">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span class="font-mono-tech text-[11px] text-zinc-300">2026–27 Membership Open</span>
+        </div>
+
+        <h1 class="mt-6 text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl">
+          Build alongside industry engineers.
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-zinc-400">
+          Join our cross-departmental student engineering forum. Collaborating with Siemens and leading tech ecosystems to bring real-world hardware, EDA, and software workflows to campus.
+        </p>
+
+        <!-- Clean Feature List -->
+        <div class="mt-10 space-y-6 border-t border-white/[0.07] pt-8">
+          <div class="flex gap-4">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] font-mono-tech text-xs text-sky-400">
+              01
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-white">Industry Partner Tracks</h3>
+              <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                Direct learning pathways starting with Siemens Digital Industries & EDA, expanding as new partners join.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] font-mono-tech text-xs text-sky-400">
+              02
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-white">Hands-On Labs & Build Sprints</h3>
+              <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                Move beyond theory with guided workshops, circuit prototyping, embedded systems, and full-stack deployments.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] font-mono-tech text-xs text-sky-400">
+              03
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-white">Cross-Department Community</h3>
+              <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                Team up with builders across ECE, CSE, EEE, IT, and Mechanical for hackathons and real engineering projects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Live Status Footer -->
+      <div class="mt-12 flex items-center gap-6 border-t border-white/[0.07] pt-6 text-xs text-zinc-500">
+        <div>
+          <span id="live-member-count" class="font-mono-tech text-sm font-semibold text-white">--</span>
+          <span class="ml-1">members joined</span>
+        </div>
+        <span class="text-zinc-700">•</span>
+        <div>Takes less than 60 seconds</div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Minimalist Form Surface -->
+    <section class="lg:col-span-7">
+      <div class="rounded-2xl border border-white/[0.09] bg-[#090a0f]/90 p-7 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:p-10">
+
+        <!-- Registration Form -->
+        <form id="register-form" class="space-y-6">
+          <div>
+            <h2 class="text-lg font-semibold tracking-tight text-white">Member Registration</h2>
+            <p class="mt-1 text-xs text-zinc-400">Enter your college details to join the forum directory.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="full_name" class="block text-xs font-medium text-zinc-300">Full Name</label>
+              <input type="text" id="full_name" required placeholder="Kumaran S"
+                class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm placeholder-zinc-600" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="reg_no" class="block text-xs font-medium text-zinc-300">Register Number</label>
+                <input type="text" id="reg_no" required placeholder="25EC091"
+                  class="form-control font-mono-tech mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm uppercase placeholder-zinc-600" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-medium text-zinc-300">College Email</label>
+                <input type="email" id="email" required placeholder="25ec091@skcet.ac.in"
+                  class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm placeholder-zinc-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="department" class="block text-xs font-medium text-zinc-300">Department</label>
+                <select id="department" required
+                  class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="ECE">Electronics & Communication (ECE)</option>
+                  <option value="CSE">Computer Science (CSE)</option>
+                  <option value="EEE">Electrical & Electronics (EEE)</option>
+                  <option value="IT">Information Technology (IT)</option>
+                  <option value="AI & DS">AI & Data Science</option>
+                  <option value="MECH">Mechanical Engineering</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="year" class="block text-xs font-medium text-zinc-300">Year of Study</label>
+                <select id="year" required
+                  class="form-control mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year" selected>2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selectable Track Cards (Feels much more refined than a plain dropdown) -->
+          <div class="border-t border-white/[0.07] pt-5">
+            <label class="block text-xs font-medium text-zinc-300">Primary Area of Interest</label>
+            <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <label class="track-option cursor-pointer">
+                <input type="radio" name="primary_track" value="Siemens EDA & Digital Industries" checked class="sr-only" />
+                <div class="flex items-start justify-between rounded-xl border border-white/10 bg-[#0c0d12] p-3.5 transition hover:border-white/20">
+                  <div>
+                    <p class="text-xs font-medium text-white">Siemens EDA & Digital</p>
+                    <p class="mt-0.5 text-[11px] text-zinc-500">EDA, Digital Twin & Industry 4.0</p>
+                  </div>
+                  <span class="track-dot mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-zinc-600 transition"></span>
+                </div>
+              </label>
+
+              <label class="track-option cursor-pointer">
+                <input type="radio" name="primary_track" value="Embedded Systems & IoT" class="sr-only" />
+                <div class="flex items-start justify-between rounded-xl border border-white/10 bg-[#0c0d12] p-3.5 transition hover:border-white/20">
+                  <div>
+                    <p class="text-xs font-medium text-white">Embedded & IoT</p>
+                    <p class="mt-0.5 text-[11px] text-zinc-500">MCUs, Firmware & Hardware</p>
+                  </div>
+                  <span class="track-dot mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-zinc-600 transition"></span>
+                </div>
+              </label>
+
+              <label class="track-option cursor-pointer">
+                <input type="radio" name="primary_track" value="AI & Edge Computing" class="sr-only" />
+                <div class="flex items-start justify-between rounded-xl border border-white/10 bg-[#0c0d12] p-3.5 transition hover:border-white/20">
+                  <div>
+                    <p class="text-xs font-medium text-white">AI & Edge Systems</p>
+                    <p class="mt-0.5 text-[11px] text-zinc-500">ML, Agents & Local Models</p>
+                  </div>
+                  <span class="track-dot mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-zinc-600 transition"></span>
+                </div>
+              </label>
+
+              <label class="track-option cursor-pointer">
+                <input type="radio" name="primary_track" value="Full-Stack & Cloud" class="sr-only" />
+                <div class="flex items-start justify-between rounded-xl border border-white/10 bg-[#0c0d12] p-3.5 transition hover:border-white/20">
+                  <div>
+                    <p class="text-xs font-medium text-white">Software & Cloud</p>
+                    <p class="mt-0.5 text-[11px] text-zinc-500">Web, APIs & DevOps</p>
+                  </div>
+                  <span class="track-dot mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full border border-zinc-600 transition"></span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div id="error-box" class="hidden rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-xs text-red-300"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submit-btn"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60">
+            Join Campus Tech Forum
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="text-center text-[11px] text-zinc-500">
+            Your details are only used for forum membership, workshops, and collaborator updates.
+          </p>
+        </form>
+
+        <!-- Clean In-Page Confirmation State (Shown After Registration) -->
+        <div id="success-view" class="hidden py-6 text-center">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 class="mt-5 text-2xl font-semibold tracking-tight text-white">You're in, <span id="confirm-name"></span>.</h2>
+          <p class="mx-auto mt-2 max-w-sm text-sm text-zinc-400">
+            Your membership has been recorded. We'll notify you at <span id="confirm-email" class="text-zinc-200"></span> before upcoming sessions.
+          </p>
+
+          <div class="mx-auto mt-7 max-w-sm rounded-xl border border-white/[0.08] bg-[#0c0d12] p-4 text-left">
+            <div class="flex items-center justify-between border-b border-white/[0.06] pb-2.5 text-xs">
+              <span class="text-zinc-500">Register No</span>
+              <span id="confirm-reg" class="font-mono-tech font-medium text-white"></span>
+            </div>
+            <div class="flex items-center justify-between border-b border-white/[0.06] py-2.5 text-xs">
+              <span class="text-zinc-500">Track</span>
+              <span id="confirm-track" class="font-medium text-sky-400"></span>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 text-xs">
+              <span class="text-zinc-500">Member Ref</span>
+              <span id="confirm-code" class="font-mono-tech text-zinc-300"></span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="index.html"
+              class="rounded-xl bg-white px-6 py-2.5 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200">
+              <a id="open-card-btn" href="id-card.html"
+  class="rounded-xl bg-white px-6 py-2.5 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200">
+  View & Download Member Card →
+</a>
+
+            </a>
+            <button id="register-another-btn" type="button"
+              class="rounded-xl border border-white/10 bg-white/[0.03] px-6 py-2.5 text-xs font-medium text-zinc-300 transition hover:border-white/20 hover:text-white">
+              Register Another Member
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    // Load live member count
+    async function loadCount() {
+      const { count } = await supabase.from("members").select("*", { count: "exact", head: true });
+      if (count !== null) {
+        document.getElementById("live-member-count").textContent = count;
+      }
+    }
+    loadCount();
+
+    const form = document.getElementById("register-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const errorBox = document.getElementById("error-box");
+    const successView = document.getElementById("success-view");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const full_name = document.getElementById("full_name").value.trim();
+        const reg_no = document.getElementById("reg_no").value.trim().toUpperCase();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const department = document.getElementById("department").value;
+        const year = document.getElementById("year").value;
+        const primary_track = document.querySelector('input[name="primary_track"]:checked').value;
+
+        // Check duplicate
+        const { data: existing, error: checkError } = await supabase
+          .from("members")
+          .select("member_code")
+          .eq("reg_no", reg_no)
+          .maybeSingle();
+
+        if (checkError) throw checkError;
+
+        if (existing) {
+          errorBox.textContent = `Register number ${reg_no} is already registered in the forum.`;
+          errorBox.classList.remove("hidden");
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Join Campus Tech Forum <span aria-hidden="true">→</span>';
+          return;
+        }
+
+        const member_code = `FRM-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const { error: insertError } = await supabase.from("members").insert([
+          {
+            member_code,
+            full_name,
+            reg_no,
+            email,
+            department,
+            year,
+            primary_track,
+            photo_url: ""
+          }
+        ]);
+
+        if (insertError) throw insertError;
+
+        // Show clean confirmation screen
+        document.getElementById("confirm-name").textContent = full_name.split(" ")[0];
+        document.getElementById("confirm-email").textContent = email;
+        document.getElementById("confirm-reg").textContent = reg_no;
+        document.getElementById("confirm-track").textContent = primary_track;
+        document.getElementById("confirm-code").textContent = member_code;
+        document.getElementById("open-card-btn").href = `id-card.html?code=${encodeURIComponent(member_code)}`;
+
+
+        form.classList.add("hidden");
+        successView.classList.remove("hidden");
+        loadCount();
+      } catch (err) {
+        errorBox.textContent = err.message || "Could not complete registration. Check your Supabase API key.";
+        errorBox.classList.remove("hidden");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Join Campus Tech Forum <span aria-hidden="true">→</span>';
+      }
+    });
+
+    document.getElementById("register-another-btn").addEventListener("click", () => {
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Join Campus Tech Forum <span aria-hidden="true">→</span>';
+      successView.classList.add("hidden");
+      form.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
